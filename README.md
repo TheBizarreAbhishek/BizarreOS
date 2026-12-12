@@ -2,8 +2,8 @@
   <img loading="lazy" src="readme-res/banner.png"/>
 </h1>
 <p align="center">
-  <a href="https://github.com/TheBizarreAbhishek/BizarreOS/blob/seventeen/LICENSE"><img loading="lazy" src="https://img.shields.io/github/license/TheBizarreAbhishek/BizarreOS?style=for-the-badge&logo=github"/></a>
-  <a href="https://github.com/TheBizarreAbhishek/BizarreOS/commits/seventeen"><img loading="lazy" src="https://img.shields.io/github/last-commit/TheBizarreAbhishek/BizarreOS/seventeen?style=for-the-badge"/></a>
+  <a href="https://github.com/TheBizarreAbhishek/BizarreOS/blob/android-17/LICENSE"><img loading="lazy" src="https://img.shields.io/github/license/TheBizarreAbhishek/BizarreOS?style=for-the-badge&logo=github"/></a>
+  <a href="https://github.com/TheBizarreAbhishek/BizarreOS/commits/android-17"><img loading="lazy" src="https://img.shields.io/github/last-commit/TheBizarreAbhishek/BizarreOS/android-17?style=for-the-badge"/></a>
   <a href="https://github.com/TheBizarreAbhishek/BizarreOS/stargazers"><img loading="lazy" src="https://img.shields.io/github/stars/TheBizarreAbhishek/BizarreOS?style=for-the-badge"/></a>
 </p>
 <p align="center">BizarreOS is a custom One UI 9 (Android 17) firmware for Samsung Galaxy M35 5G (<code>m35x</code>), built upon the <a href="https://github.com/salvogiangri/UN1CA">UN1CA</a> build system.</p>
