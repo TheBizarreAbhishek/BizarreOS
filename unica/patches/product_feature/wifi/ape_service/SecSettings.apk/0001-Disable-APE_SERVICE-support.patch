@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Rebased for One UI 9
+---
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/WifiReset$1.smali b/smali_classes4/com/samsung/android/settings/wifi/WifiReset$1.smali
+index b9e81f6..4244691 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/WifiReset$1.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/WifiReset$1.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/samsung/android/settings/wifi/WifiReset$1;
+ .super Lcom/samsung/android/settings/general/BaseResetSettingsData;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ 
+ # virtual methods
+diff --git a/smali_classes4/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali b/smali_classes4/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali
+index 8a3a98c..7551944 100644
+--- a/smali_classes4/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali
++++ b/smali_classes4/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/samsung/android/settings/wifi/advanced/WifiFeatureUtils;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ 
+ # instance fields

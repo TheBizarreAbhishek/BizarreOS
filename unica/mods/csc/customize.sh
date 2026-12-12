@@ -1,0 +1,14 @@
+# Enable Power off lock feature
+SMALI_PATCH "system" "system/framework/framework.jar" \
+    "smali_classes6/com/samsung/android/globalactions/util/SystemPropertiesWrapper.smali" "return" \
+    'isBrazilianCountryISO()Z' 'true'
+SMALI_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
+    "smali_classes2/com/android/systemui/bixby2/controller/DeviceController.smali" "return" \
+    'isSupportPowerOffLock()Z' 'true'
+
+# Hide Remote management tile in Settings app
+if [ -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes4/com/samsung/android/settings/homepage/TopLevelRemoteSupportPreferenceController.smali" ]; then
+    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+        "smali_classes4/com/samsung/android/settings/homepage/TopLevelRemoteSupportPreferenceController.smali" "return" \
+        'getAvailabilityStatus()I' '3'
+fi

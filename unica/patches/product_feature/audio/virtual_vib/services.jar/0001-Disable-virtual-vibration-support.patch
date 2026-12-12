@@ -1,0 +1,124 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Rebased for One UI 9
+---
+diff --git a/smali/com/android/server/audio/AudioDeviceBroker.smali b/smali/com/android/server/audio/AudioDeviceBroker.smali
+index cda9808..a58a8b7 100644
+--- a/smali/com/android/server/audio/AudioDeviceBroker.smali
++++ b/smali/com/android/server/audio/AudioDeviceBroker.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/audio/AudioDeviceBroker;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields
+diff --git a/smali/com/android/server/audio/BtHelper.smali b/smali/com/android/server/audio/BtHelper.smali
+index 21d2bfe..5ed74a4 100644
+--- a/smali/com/android/server/audio/BtHelper.smali
++++ b/smali/com/android/server/audio/BtHelper.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/audio/BtHelper;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+diff --git a/smali_classes2/com/android/server/vibrator/VibrationCustomSettings.smali b/smali_classes2/com/android/server/vibrator/VibrationCustomSettings.smali
+index a459093..dc42c2b 100644
+--- a/smali_classes2/com/android/server/vibrator/VibrationCustomSettings.smali
++++ b/smali_classes2/com/android/server/vibrator/VibrationCustomSettings.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/vibrator/VibrationCustomSettings;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+diff --git a/smali_classes2/com/android/server/vibrator/VibrationSettings.smali b/smali_classes2/com/android/server/vibrator/VibrationSettings.smali
+index 37344a3..38e859a 100644
+--- a/smali_classes2/com/android/server/vibrator/VibrationSettings.smali
++++ b/smali_classes2/com/android/server/vibrator/VibrationSettings.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/vibrator/VibrationSettings;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields
+diff --git a/smali_classes2/com/android/server/vibrator/VibratorManagerService$1.smali b/smali_classes2/com/android/server/vibrator/VibratorManagerService$1.smali
+index 30e4698..c001eed 100644
+--- a/smali_classes2/com/android/server/vibrator/VibratorManagerService$1.smali
++++ b/smali_classes2/com/android/server/vibrator/VibratorManagerService$1.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/vibrator/VibratorManagerService$1;
+ .super Landroid/content/BroadcastReceiver;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+diff --git a/smali_classes2/com/android/server/vibrator/VibratorManagerService$ExternalVibratorService.smali b/smali_classes2/com/android/server/vibrator/VibratorManagerService$ExternalVibratorService.smali
+index 4ad027e..3eb221c 100644
+--- a/smali_classes2/com/android/server/vibrator/VibratorManagerService$ExternalVibratorService.smali
++++ b/smali_classes2/com/android/server/vibrator/VibratorManagerService$ExternalVibratorService.smali
+@@ -1,6 +1,6 @@
+ .class final Lcom/android/server/vibrator/VibratorManagerService$ExternalVibratorService;
+ .super Landroid/os/IExternalVibratorService$Stub;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+diff --git a/smali_classes2/com/android/server/vibrator/VibratorManagerService$Lifecycle.smali b/smali_classes2/com/android/server/vibrator/VibratorManagerService$Lifecycle.smali
+index 70be63f..53907a8 100644
+--- a/smali_classes2/com/android/server/vibrator/VibratorManagerService$Lifecycle.smali
++++ b/smali_classes2/com/android/server/vibrator/VibratorManagerService$Lifecycle.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/android/server/vibrator/VibratorManagerService$Lifecycle;
+ .super Lcom/android/server/SystemService;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+diff --git a/smali_classes2/com/android/server/vibrator/VibratorManagerService$SamsungBroadcastReceiver$$ExternalSyntheticLambda0.smali b/smali_classes2/com/android/server/vibrator/VibratorManagerService$SamsungBroadcastReceiver$$ExternalSyntheticLambda0.smali
+index e7a1d18..8eaa61d 100644
+--- a/smali_classes2/com/android/server/vibrator/VibratorManagerService$SamsungBroadcastReceiver$$ExternalSyntheticLambda0.smali
++++ b/smali_classes2/com/android/server/vibrator/VibratorManagerService$SamsungBroadcastReceiver$$ExternalSyntheticLambda0.smali
+@@ -1,6 +1,6 @@
+ .class public final synthetic Lcom/android/server/vibrator/VibratorManagerService$SamsungBroadcastReceiver$$ExternalSyntheticLambda0;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Ljava/lang/Runnable;
+diff --git a/smali_classes2/com/android/server/vibrator/VibratorManagerService.smali b/smali_classes2/com/android/server/vibrator/VibratorManagerService.smali
+index 92682f8..2c58fa6 100644
+--- a/smali_classes2/com/android/server/vibrator/VibratorManagerService.smali
++++ b/smali_classes2/com/android/server/vibrator/VibratorManagerService.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/android/server/vibrator/VibratorManagerService;
+ .super Landroid/os/IVibratorManagerService$Stub;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields
+diff --git a/smali_classes2/com/samsung/android/server/audio/utils/BtUtils.smali b/smali_classes2/com/samsung/android/server/audio/utils/BtUtils.smali
+index cfb6a8d..5ae334e 100644
+--- a/smali_classes2/com/samsung/android/server/audio/utils/BtUtils.smali
++++ b/smali_classes2/com/samsung/android/server/audio/utils/BtUtils.smali
+@@ -1,6 +1,6 @@
+ .class public abstract Lcom/samsung/android/server/audio/utils/BtUtils;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields

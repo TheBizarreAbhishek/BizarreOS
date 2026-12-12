@@ -1,0 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Disable RIL_SUPPORT_WATERPROOF_SIM_TRAY_MSG (One UI 9)
+---
+diff --git a/smali/com/android/internal/telephony/uicc/UiccController.smali b/smali/com/android/internal/telephony/uicc/UiccController.smali
+index 1542b53..76730d0 100644
+--- a/smali/com/android/internal/telephony/uicc/UiccController.smali
++++ b/smali/com/android/internal/telephony/uicc/UiccController.smali
+@@ -6047,6 +6047,6 @@
+     const-string v2, "waterproof"
+ 
+-    const/4 v3, 0x1
++    const/4 v3, 0x0
+ 
+     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
+ 

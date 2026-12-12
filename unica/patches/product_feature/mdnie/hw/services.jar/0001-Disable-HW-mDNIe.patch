@@ -1,0 +1,2016 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Rebased for One UI 9
+---
+diff --git a/smali/com/android/server/accessibility/AccessibilityManagerService$2.smali b/smali/com/android/server/accessibility/AccessibilityManagerService$2.smali
+index c1c5092..eaa4fba 100644
+--- a/smali/com/android/server/accessibility/AccessibilityManagerService$2.smali
++++ b/smali/com/android/server/accessibility/AccessibilityManagerService$2.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/accessibility/AccessibilityManagerService$2;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Landroid/hardware/input/InputManager$InputDeviceListener;
+diff --git a/smali/com/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver.smali b/smali/com/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver.smali
+index bd71d56..1b6dd1e 100644
+--- a/smali/com/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver.smali
++++ b/smali/com/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver;
+ .super Landroid/database/ContentObserver;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+@@ -83,7 +83,7 @@
+ 
+ # virtual methods
+ .method public final onChange(Z)V
+-    .locals 5
++    .locals 6
+ 
+     iget v0, p0, Lcom/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver;->$r8$classId:I
+ 
+@@ -223,9 +223,9 @@
+ 
+     move-result-object v3
+ 
+-    iget v4, p1, Lcom/android/server/accessibility/AccessibilityUserState;->mUserId:I
++    iget p1, p1, Lcom/android/server/accessibility/AccessibilityUserState;->mUserId:I
+ 
+-    invoke-static {v3, v2, v1, v4}, Landroid/provider/Settings$Secure;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++    invoke-static {v3, v2, v1, p1}, Landroid/provider/Settings$Secure;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+ 
+     move-result v2
+ 
+@@ -241,6 +241,28 @@
+     move v2, v1
+ 
+     :goto_0
++    iget-object v4, p0, Lcom/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver;->this$0:Lcom/android/server/accessibility/AccessibilityManagerService;
++
++    iget-object v4, v4, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v4}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v4
++
++    const-string/jumbo v5, "accessibility_display_inversion_enabled"
++
++    invoke-static {v4, v5, v1, p1}, Landroid/provider/Settings$Secure;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++
++    move-result v4
++
++    if-eqz v4, :cond_2
++
++    goto :goto_1
++
++    :cond_2
++    move v3, v1
++
++    :goto_1
+     iget-object p0, p0, Lcom/android/server/accessibility/AccessibilityManagerService$AODStateContentObserver;->this$0:Lcom/android/server/accessibility/AccessibilityManagerService;
+ 
+     iget-object p0, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+@@ -249,36 +271,39 @@
+ 
+     move-result-object p0
+ 
+-    const-string/jumbo v4, "accessibility_display_inversion_enabled"
+-
+-    iget p1, p1, Lcom/android/server/accessibility/AccessibilityUserState;->mUserId:I
++    const-string/jumbo v4, "aod_show_state"
+ 
+-    invoke-static {p0, v4, v1, p1}, Landroid/provider/Settings$Secure;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++    invoke-static {p0, v4, v1, p1}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+ 
+     move-result p0
+ 
+-    if-eqz p0, :cond_2
++    if-eqz p0, :cond_3
+ 
++    if-eqz v3, :cond_3
++
++    goto :goto_2
++
++    :cond_3
+     move v1, v3
+ 
+-    :cond_2
+-    if-nez v2, :cond_4
++    :goto_2
++    if-nez v2, :cond_5
+ 
+-    if-eqz v1, :cond_3
++    if-eqz v1, :cond_4
+ 
+     sget-object p0, Lcom/android/server/accessibility/AccessibilityManagerService;->MATRIX_INVERT_COLOR:[F
+ 
+-    goto :goto_1
++    goto :goto_3
+ 
+-    :cond_3
++    :cond_4
+     const/4 p0, 0x0
+ 
+-    :goto_1
++    :goto_3
+     const/16 p1, 0x12c
+ 
+     invoke-virtual {v0, p1, p0}, Lcom/android/server/display/color/DisplayTransformManager;->setColorMatrix(I[F)V
+ 
+-    :cond_4
++    :cond_5
+     return-void
+ 
+     :pswitch_3
+diff --git a/smali/com/android/server/accessibility/AccessibilityManagerService.smali b/smali/com/android/server/accessibility/AccessibilityManagerService.smali
+index 8fd885d..488b5c6 100644
+--- a/smali/com/android/server/accessibility/AccessibilityManagerService.smali
++++ b/smali/com/android/server/accessibility/AccessibilityManagerService.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/android/server/accessibility/AccessibilityManagerService;
+ .super Landroid/view/accessibility/IAccessibilityManager$Stub;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields
+@@ -20906,15 +20814,15 @@
+ .end method
+ 
+ .method public final semToggleDarkScreenMode()V
+-    .locals 7
++    .locals 4
+ 
+     invoke-virtual {p0}, Landroid/view/accessibility/IAccessibilityManager$Stub;->semToggleDarkScreenMode_enforcePermission()V
+ 
+-    const-string/jumbo v0, "semToggleDarkScreenMode()"
++    const-string v0, "AccessibilityManagerService"
+ 
+-    const-string v1, "AccessibilityManagerService"
++    const-string/jumbo v1, "semToggleDarkScreenMode()"
+ 
+-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     invoke-virtual {p0}, Lcom/android/server/accessibility/AccessibilityManagerService;->isScreenReaderEnabled()Z
+ 
+@@ -20926,182 +20834,86 @@
+ 
+     if-nez v0, :cond_0
+ 
+-    goto/16 :goto_2
++    return-void
+ 
+     :cond_0
+     iget-boolean v0, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mCurtainModeIsRunning:Z
+ 
+-    const/4 v2, 0x1
+-
+-    xor-int/2addr v0, v2
++    xor-int/lit8 v0, v0, 0x1
+ 
+     iput-boolean v0, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mCurtainModeIsRunning:Z
+ 
+     iget-object v0, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+ 
+-    const v3, 0x1040e9f
++    const v1, 0x1040e9f
+ 
+-    invoke-virtual {v0, v3}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++    invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+-    iget-boolean v3, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mCurtainModeIsRunning:Z
++    iget-boolean v1, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mCurtainModeIsRunning:Z
+ 
+-    iget-object v4, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
++    iget-object v2, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+ 
+-    if-eqz v3, :cond_1
++    if-eqz v1, :cond_1
+ 
+-    const v3, 0x1040e9e
++    const v1, 0x1040e9e
+ 
+     filled-new-array {v0}, [Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v4, v3, v0}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
++    invoke-virtual {v2, v1, v0}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+     goto :goto_0
+ 
+     :cond_1
+-    const v3, 0x1040e9d
++    const v1, 0x1040e9d
+ 
+     filled-new-array {v0}, [Ljava/lang/Object;
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v4, v3, v0}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
++    invoke-virtual {v2, v1, v0}, Landroid/content/Context;->getString(I[Ljava/lang/Object;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+     :goto_0
+-    iget-object v3, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-static {v3}, Landroid/view/accessibility/AccessibilityManager;->getInstance(Landroid/content/Context;)Landroid/view/accessibility/AccessibilityManager;
+-
+-    move-result-object v3
+-
+-    const/16 v4, 0x20
+-
+-    invoke-static {v4}, Landroid/view/accessibility/AccessibilityEvent;->obtain(I)Landroid/view/accessibility/AccessibilityEvent;
+-
+-    move-result-object v4
+-
+-    invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;
+-
+-    move-result-object v5
+-
+-    invoke-interface {v5, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+-
+-    if-eqz v3, :cond_2
+-
+-    invoke-virtual {v3, v4}, Landroid/view/accessibility/AccessibilityManager;->sendAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+-
+-    :cond_2
+-    iget-object v0, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+-
+-    const-string/jumbo v3, "mDNIe"
+-
+-    invoke-virtual {v0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Lcom/samsung/android/hardware/display/SemMdnieManager;
+-
+-    if-nez v0, :cond_3
+-
+-    const-string/jumbo p0, "SemMdnieManager is null."
+-
+-    invoke-static {v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    return-void
+-
+-    :cond_3
+-    iget-boolean v1, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mCurtainModeIsRunning:Z
+-
+-    invoke-virtual {v0, v1}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeScreenCurtain(Z)Z
+-
+-    iget-boolean v1, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mCurtainModeIsRunning:Z
+-
+-    if-nez v1, :cond_6
+-
+     iget-object v1, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-static {v1}, Landroid/view/accessibility/AccessibilityManager;->getInstance(Landroid/content/Context;)Landroid/view/accessibility/AccessibilityManager;
+ 
+     move-result-object v1
+ 
+-    const-string/jumbo v3, "color_blind"
+-
+-    const/4 v4, 0x0
+-
+-    const/4 v5, -0x2
+-
+-    invoke-static {v1, v3, v4, v5}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+-
+-    move-result v1
+-
+-    if-ne v1, v2, :cond_4
+-
+-    move v1, v2
+-
+-    goto :goto_1
++    const/16 v2, 0x20
+ 
+-    :cond_4
+-    move v1, v4
++    invoke-static {v2}, Landroid/view/accessibility/AccessibilityEvent;->obtain(I)Landroid/view/accessibility/AccessibilityEvent;
+ 
+-    :goto_1
+-    iget-object v3, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
++    move-result-object v2
+ 
+-    invoke-virtual {v3}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-virtual {v2}, Landroid/view/accessibility/AccessibilityEvent;->getText()Ljava/util/List;
+ 
+     move-result-object v3
+ 
+-    const-string/jumbo v6, "greyscale_mode"
++    invoke-interface {v3, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+-    invoke-static {v3, v6, v4, v5}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+-
+-    move-result v3
+-
+-    if-ne v3, v2, :cond_5
+-
+-    const/4 p0, 0x4
+-
+-    invoke-virtual {v0, p0, v2}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeAccessibilityMode(IZ)Z
+-
+-    return-void
+-
+-    :cond_5
+-    if-eqz v1, :cond_6
+-
+-    :try_start_0
+-    iget-object v0, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v0
+-
+-    const-string/jumbo v1, "color_blind_user_parameter"
+-
+-    const/4 v3, 0x0
++    if-eqz v1, :cond_2
+ 
+-    invoke-static {v0, v1, v3, v5}, Landroid/provider/Settings$Secure;->getFloatForUser(Landroid/content/ContentResolver;Ljava/lang/String;FI)F
++    invoke-virtual {v1, v2}, Landroid/view/accessibility/AccessibilityManager;->sendAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V
+ 
+-    move-result v0
++    :cond_2
++    iget-object p0, p0, Lcom/android/server/accessibility/AccessibilityManagerService;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {p0, v2, v0}, Lcom/android/server/accessibility/AccessibilityManagerService;->semSetColorBlind(ZF)Z
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    const-string/jumbo v0, "mDNIe"
+ 
+-    return-void
++    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+ 
+-    :catch_0
+-    move-exception p0
++    move-result-object p0
+ 
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
++    check-cast p0, Lcom/samsung/android/hardware/display/SemMdnieManager;
+ 
+-    :cond_6
+-    :goto_2
+     return-void
+ .end method
+ 
+diff --git a/smali_classes2/com/samsung/android/hardware/display/SemMdnieManagerService.smali b/smali_classes2/com/samsung/android/hardware/display/SemMdnieManagerService.smali
+index b511fe5..10361fc 100644
+--- a/smali_classes2/com/samsung/android/hardware/display/SemMdnieManagerService.smali
++++ b/smali_classes2/com/samsung/android/hardware/display/SemMdnieManagerService.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/hardware/display/SemMdnieManagerService;
+ .super Lcom/samsung/android/hardware/display/ISemMdnieManager$Stub;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+@@ -30,12 +30,6 @@
+ 
+ .field public mBlueFilterIndex:I
+ 
+-.field public mBlueLightFilterAdaptiveModeEnabled:Z
+-
+-.field public mBlueLightFilterCustomAlwaysOn:Z
+-
+-.field public mBlueLightFilterCustomAvailableTime:Z
+-
+ .field public final mBlueLightFilterCustomStringArray:[Ljava/lang/String;
+ 
+ .field public final mBlueLightFilterCustomValueArray:[I
+@@ -48,8 +42,6 @@
+ 
+ .field public final mContext:Landroid/content/Context;
+ 
+-.field public mCurtainModeIsRunning:Z
+-
+ .field public mDefaultDisplay:Z
+ 
+ .field public final mDisplayAiqeManager:Lcom/samsung/android/displayaiqe/DisplayAiqeManager;
+@@ -76,11 +68,7 @@
+ 
+ .field public final mEnhancedComfortCustomValueArray:[I
+ 
+-.field public mEnvironmentAdaptiveDisplayEnabled:Z
+-
+-.field public mEnvironmentAdaptiveDisplayPrevCCT:I
+-
+-.field public final mEnvironmentAdaptiveDisplaySupported:Z
++.field public final mEnvironmentAdaptiveDisplayPrevCCT:I
+ 
+ .field public final mFoldStateListener:Lcom/samsung/android/hardware/display/SemMdnieManagerService$2;
+ 
+@@ -239,8 +227,6 @@
+ 
+     iput-boolean v5, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mNightModeBlock:Z
+ 
+-    iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mCurtainModeIsRunning:Z
+-
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mNightMode:Z
+ 
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mAdaptiveBlueLightFilterSupported:Z
+@@ -251,10 +237,6 @@
+ 
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mBlueLightFilterEnabled:Z
+ 
+-    iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mBlueLightFilterAdaptiveModeEnabled:Z
+-
+-    iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mBlueLightFilterCustomAlwaysOn:Z
+-
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mNightDimModeEnabled:Z
+ 
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mAlwaysOnDisplayEnabled:Z
+@@ -263,14 +245,8 @@
+ 
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mMdnieWhiteRGBSupported:Z
+ 
+-    iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplayEnabled:Z
+-
+-    iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplaySupported:Z
+-
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mUseAfterimageCompensationServiceConfig:Z
+ 
+-    iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mBlueLightFilterCustomAvailableTime:Z
+-
+     iput-boolean v5, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mDefaultDisplay:Z
+ 
+     iput-boolean v2, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mNightDimOffMode:Z
+@@ -657,8 +633,6 @@
+ 
+     iput-boolean v4, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mMdnieWhiteRGBSupported:Z
+ 
+-    iput-boolean v4, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplaySupported:Z
+-
+     invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+ 
+     move-result-object v4
+@@ -1305,15 +1279,7 @@
+ 
+     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ 
+-    const-string v3, ", S_EAD : "
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    iget-boolean v3, v0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplaySupported:Z
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+-    const-string v3, ", SemMdnieMdnieManager AFC config : "
++    const-string v3, ", S_EAD : false, SemMdnieMdnieManager AFC config : "
+ 
+     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+@@ -1513,268 +1479,6 @@
+     return p0
+ .end method
+ 
+-.method public static sysfsWrite_AdaptiveArray(Ljava/lang/String;[I)V
+-    .locals 3
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const/4 v1, 0x0
+-
+-    aget v1, p1, v1
+-
+-    invoke-static {v1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v1, " "
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v2, 0x1
+-
+-    aget v2, p1, v2
+-
+-    invoke-static {v2}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v1, 0x2
+-
+-    aget p1, p1, v1
+-
+-    invoke-static {v0, p1}, Lcom/android/server/am/ProcessList$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;I)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    const/4 v0, 0x0
+-
+-    :try_start_0
+-    new-instance v1, Ljava/io/FileOutputStream;
+-
+-    new-instance v2, Ljava/io/File;
+-
+-    invoke-direct {v2, p0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+-
+-    invoke-direct {v1, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+-    :try_end_0
+-    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_2
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_1
+-
+-    :try_start_1
+-    const-string/jumbo p0, "UTF-8"
+-
+-    invoke-static {p0}, Ljava/nio/charset/Charset;->forName(Ljava/lang/String;)Ljava/nio/charset/Charset;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p1, p0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+-
+-    move-result-object p0
+-
+-    invoke-virtual {v1, p0}, Ljava/io/FileOutputStream;->write([B)V
+-
+-    invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
+-    :try_end_1
+-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
+-
+-    return-void
+-
+-    :catch_0
+-    move-exception p0
+-
+-    move-object v0, v1
+-
+-    goto :goto_0
+-
+-    :catch_1
+-    move-exception p0
+-
+-    goto :goto_0
+-
+-    :catch_2
+-    move-exception p0
+-
+-    :try_start_2
+-    invoke-virtual {p0}, Ljava/io/FileNotFoundException;->printStackTrace()V
+-    :try_end_2
+-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_1
+-
+-    goto :goto_1
+-
+-    :goto_0
+-    invoke-virtual {p0}, Ljava/io/IOException;->printStackTrace()V
+-
+-    :try_start_3
+-    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+-    :try_end_3
+-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_3
+-
+-    goto :goto_1
+-
+-    :catch_3
+-    move-exception p0
+-
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    :goto_1
+-    return-void
+-.end method
+-
+-.method public static sysfsWrite_CB(ILjava/lang/String;[I)Z
+-    .locals 4
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-static {p0}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string p0, " "
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v1, 0x0
+-
+-    aget v2, p2, v1
+-
+-    invoke-static {v2, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/4 v2, 0x1
+-
+-    aget v3, p2, v2
+-
+-    invoke-static {v3, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/4 v3, 0x2
+-
+-    aget v3, p2, v3
+-
+-    invoke-static {v3, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/4 v3, 0x3
+-
+-    aget v3, p2, v3
+-
+-    invoke-static {v3, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/4 v3, 0x4
+-
+-    aget v3, p2, v3
+-
+-    invoke-static {v3, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/4 v3, 0x5
+-
+-    aget v3, p2, v3
+-
+-    invoke-static {v3, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/4 v3, 0x6
+-
+-    aget v3, p2, v3
+-
+-    invoke-static {v3, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/4 v3, 0x7
+-
+-    aget v3, p2, v3
+-
+-    invoke-static {v3, v0, p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(ILjava/lang/StringBuilder;Ljava/lang/String;)V
+-
+-    const/16 p0, 0x8
+-
+-    aget p0, p2, p0
+-
+-    invoke-static {v0, p0}, Landroid/hardware/audio/common/V2_0/AudioConfig$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;I)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    const/4 p2, 0x0
+-
+-    :try_start_0
+-    new-instance v0, Ljava/io/FileOutputStream;
+-
+-    new-instance v3, Ljava/io/File;
+-
+-    invoke-direct {v3, p1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+-
+-    invoke-direct {v0, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+-    :try_end_0
+-    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_2
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_1
+-
+-    :try_start_1
+-    const-string/jumbo p1, "UTF-8"
+-
+-    invoke-static {p1}, Ljava/nio/charset/Charset;->forName(Ljava/lang/String;)Ljava/nio/charset/Charset;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p0, p1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+-
+-    move-result-object p0
+-
+-    invoke-virtual {v0, p0}, Ljava/io/FileOutputStream;->write([B)V
+-
+-    invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
+-    :try_end_1
+-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
+-
+-    return v2
+-
+-    :catch_0
+-    move-exception p0
+-
+-    move-object p2, v0
+-
+-    goto :goto_0
+-
+-    :catch_1
+-    move-exception p0
+-
+-    goto :goto_0
+-
+-    :catch_2
+-    move-exception p0
+-
+-    :try_start_2
+-    invoke-virtual {p0}, Ljava/io/FileNotFoundException;->printStackTrace()V
+-    :try_end_2
+-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_1
+-
+-    goto :goto_1
+-
+-    :goto_0
+-    invoke-virtual {p0}, Ljava/io/IOException;->printStackTrace()V
+-
+-    :try_start_3
+-    invoke-virtual {p2}, Ljava/io/FileOutputStream;->close()V
+-    :try_end_3
+-    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_3
+-
+-    goto :goto_1
+-
+-    :catch_3
+-    move-exception p0
+-
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    :goto_1
+-    return v1
+-.end method
+-
+ 
+ # virtual methods
+ .method public final afpcDataApply()Z
+@@ -3252,176 +2956,25 @@
+ .end method
+ 
+ .method public final setEadMode(II[I)V
+-    .locals 4
++    .locals 0
+ 
+-    iget-boolean v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplaySupported:Z
++    return-void
++.end method
+ 
+-    if-eqz v0, :cond_2
++.method public final setEadModeSub(II[I)V
++    .locals 0
+ 
+-    iget v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mNaturalModeVersion:I
++    return-void
++.end method
+ 
+-    const/4 v1, 0x4
++.method public final setExtraDimMode(I)V
++    .locals 2
+ 
+-    const/4 v2, 0x1
++    iget-boolean v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mSupportAPmDNIe:Z
+ 
+-    const/4 v3, 0x0
++    const-string/jumbo v1, "SemMdnieManagerService"
+ 
+-    if-lt v0, v1, :cond_0
+-
+-    const-string p2, "EAD"
+-
+-    invoke-virtual {p0, p2, p1, v3, v2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->setColorMatrixCct(Ljava/lang/String;IIZ)V
+-
+-    iput p1, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplayPrevCCT:I
+-
+-    return-void
+-
+-    :cond_0
+-    iget-boolean p1, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mSupportAPmDNIe:Z
+-
+-    const-string v0, ")"
+-
+-    const-string/jumbo v1, "SemMdnieManagerService"
+-
+-    if-eqz p1, :cond_1
+-
+-    iget-object p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mDisplayAiqeManager:Lcom/samsung/android/displayaiqe/DisplayAiqeManager;
+-
+-    invoke-virtual {p0, p2}, Lcom/samsung/android/displayaiqe/DisplayAiqeManager;->setEnvironmentAdaptiveDisplayLevel(I)Z
+-
+-    new-instance p0, Ljava/lang/StringBuilder;
+-
+-    const-string p1, "AP setEadMode : index("
+-
+-    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-static {v1, p0}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    return-void
+-
+-    :cond_1
+-    const-string p0, "/sys/class/mdnie/mdnie/whiteRGB"
+-
+-    invoke-static {p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(Ljava/lang/String;)Z
+-
+-    move-result p1
+-
+-    if-eqz p1, :cond_2
+-
+-    invoke-static {p0, p3}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite_AdaptiveArray(Ljava/lang/String;[I)V
+-
+-    new-instance p0, Ljava/lang/StringBuilder;
+-
+-    const-string p1, "DDI setEadMode : arr("
+-
+-    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    aget p1, p3, v3
+-
+-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    const-string p1, ","
+-
+-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    aget p2, p3, v2
+-
+-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 p1, 0x2
+-
+-    aget p1, p3, p1
+-
+-    invoke-static {p0, p1, v0, v1}, Lcom/android/server/BootReceiver$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;ILjava/lang/String;Ljava/lang/String;)V
+-
+-    :cond_2
+-    return-void
+-.end method
+-
+-.method public final setEadModeSub(II[I)V
+-    .locals 2
+-
+-    iget-boolean p1, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplaySupported:Z
+-
+-    if-eqz p1, :cond_1
+-
+-    iget-boolean p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mSupportAPmDNIe:Z
+-
+-    const-string p1, ")"
+-
+-    const-string/jumbo v0, "SemMdnieManagerService"
+-
+-    if-eqz p0, :cond_0
+-
+-    const-string p0, "AP setEadModeSub : index("
+-
+-    invoke-static {p2, p0, p1, v0}, Lcom/android/server/BootReceiver$$ExternalSyntheticOutline0;->m(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    :cond_0
+-    const-string p0, "/sys/class/mdnie/mdnie1/whiteRGB"
+-
+-    invoke-static {p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(Ljava/lang/String;)Z
+-
+-    move-result p2
+-
+-    if-eqz p2, :cond_1
+-
+-    invoke-static {p0, p3}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite_AdaptiveArray(Ljava/lang/String;[I)V
+-
+-    new-instance p0, Ljava/lang/StringBuilder;
+-
+-    const-string p2, "DDI setEadModeSub : arr("
+-
+-    invoke-direct {p0, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    const/4 p2, 0x0
+-
+-    aget p2, p3, p2
+-
+-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    const-string p2, ","
+-
+-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v1, 0x1
+-
+-    aget v1, p3, v1
+-
+-    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 p2, 0x2
+-
+-    aget p2, p3, p2
+-
+-    invoke-static {p0, p2, p1, v0}, Lcom/android/server/BootReceiver$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;ILjava/lang/String;Ljava/lang/String;)V
+-
+-    :cond_1
+-    return-void
+-.end method
+-
+-.method public final setExtraDimMode(I)V
+-    .locals 2
+-
+-    iget-boolean v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mSupportAPmDNIe:Z
+-
+-    const-string/jumbo v1, "SemMdnieManagerService"
+-
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_0
+ 
+     const-string v0, "AP setExtraDimMode : "
+ 
+@@ -4482,399 +4035,103 @@
+ .end method
+ 
+ .method public final setWhiteRGB(IIIIII)Z
+-    .locals 8
+-
+-    const-string/jumbo v0, "setWhiteRGB("
+-
+-    const-string v1, ","
+-
+-    invoke-static {p1, p2, v0, v1, v1}, Lcom/android/internal/util/jobs/ArrayUtils$$ExternalSyntheticOutline1;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-static {p3, p4, v1, v1, v0}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+-
+-    const-string v2, ")"
+-
+-    invoke-static {p5, p6, v1, v2, v0}, Lcom/android/server/am/ProcessList$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const-string/jumbo v3, "SemMdnieManagerService"
+-
+-    invoke-static {v3, v0}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    iget-boolean v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mEnvironmentAdaptiveDisplaySupported:Z
+-
+-    const/4 v4, 0x0
+-
+-    if-eqz v0, :cond_3
+-
+-    iget-object v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v0
+-
+-    const-string/jumbo v5, "ead_enabled"
+-
+-    const/4 v6, -0x2
+-
+-    invoke-static {v0, v5, v4, v6}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+-
+-    move-result v0
+-
+-    const/4 v5, 0x1
+-
+-    if-ne v0, v5, :cond_3
+-
+-    iget-boolean v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mSupportAPmDNIe:Z
+-
+-    const-string v6, ") , Sub RGB offset ("
+-
+-    if-eqz v0, :cond_0
+-
+-    const-string v0, "AP setWhiteBalanceMode : Main RGB offset ("
+-
+-    invoke-static {p1, p2, v0, v1, v1}, Lcom/android/internal/util/jobs/ArrayUtils$$ExternalSyntheticOutline1;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-static {p3, p4, v6, v1, v0}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+-
+-    invoke-static {p5, p6, v1, v2, v0}, Lcom/android/server/am/ProcessList$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v3, v0}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    iget-object p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mDisplayAiqeManager:Lcom/samsung/android/displayaiqe/DisplayAiqeManager;
+-
+-    invoke-virtual/range {p0 .. p6}, Lcom/samsung/android/displayaiqe/DisplayAiqeManager;->setWhiteBalanceMode(IIIIII)Z
+-
+-    return v4
+-
+-    :cond_0
+-    const-string p0, "/sys/class/mdnie/mdnie/whiteRGB"
+-
+-    invoke-static {p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(Ljava/lang/String;)Z
+-
+-    move-result v0
+-
+-    const-string v4, " "
+-
+-    if-eqz v0, :cond_1
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-static {p1}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p2}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p3}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {p0, v0}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWriteSting(Ljava/lang/String;Ljava/lang/String;)Z
+-
+-    :cond_1
+-    const-string p0, "/sys/class/mdnie/mdnie1/whiteRGB"
+-
+-    invoke-static {p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(Ljava/lang/String;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_2
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-static {p4}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p5}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p6}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
++    .locals 1
+ 
+-    move-result-object v4
++    const-string/jumbo p0, "setWhiteRGB("
+ 
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    const-string v0, ","
+ 
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-static {p1, p2, p0, v0, v0}, Lcom/android/internal/util/jobs/ArrayUtils$$ExternalSyntheticOutline1;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    move-result-object v0
++    move-result-object p0
+ 
+-    invoke-static {p0, v0}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWriteSting(Ljava/lang/String;Ljava/lang/String;)Z
++    invoke-static {p3, p4, v0, v0, p0}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+ 
+-    :cond_2
+-    const-string p0, "DDI setWhiteBalanceMode : Main RGB offset ("
++    const-string p1, ")"
+ 
+-    invoke-static {p1, p2, p0, v1, v1}, Lcom/android/internal/util/jobs/ArrayUtils$$ExternalSyntheticOutline1;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-static {p5, p6, v0, p1, p0}, Lcom/android/server/am/ProcessList$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+-    invoke-static {p3, p4, v6, v1, p0}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)V
+-
+-    invoke-static {p5, p6, v1, v2, p0}, Lcom/android/server/am/ProcessList$$ExternalSyntheticOutline0;->m(IILjava/lang/String;Ljava/lang/String;Ljava/lang/StringBuilder;)Ljava/lang/String;
+-
+-    move-result-object p0
++    const-string/jumbo p1, "SemMdnieManagerService"
+ 
+-    invoke-static {v3, p0}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {p1, p0}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    return v5
++    const/4 p0, 0x0
+ 
+-    :cond_3
+-    return v4
++    return p0
+ .end method
+ 
+ .method public final setmDNIeAccessibilityMode(IZ)Z
+-    .locals 3
+-
+-    iget-object v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+-
+-    const-string/jumbo v1, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
+-
+-    const-string/jumbo v2, "setmDNIeAccessibilityMode"
+-
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    const-string/jumbo v1, "setmDNIeAccessibilityMode("
+-
+-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    const-string v1, ", "
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+-    const-string v1, ")"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const-string/jumbo v1, "SemMdnieManagerService"
+-
+-    invoke-static {v1, v0}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    iget-boolean p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mCurtainModeIsRunning:Z
+-
+-    const/4 v0, 0x0
+-
+-    if-nez p0, :cond_6
+-
+-    const/16 p0, 0xa
+-
+-    if-eq p1, p0, :cond_5
+-
+-    const-string p0, "/sys/class/mdnie/mdnie1/accessibility"
+-
+-    invoke-static {p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(Ljava/lang/String;)Z
+-
+-    move-result v1
+-
+-    const-string v2, "/sys/class/mdnie/mdnie/accessibility"
+-
+-    if-eqz v1, :cond_3
+-
+-    if-eqz p2, :cond_0
+-
+-    move v1, p1
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    move v1, v0
+-
+-    :goto_0
+-    invoke-static {v1, v2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite(ILjava/lang/String;)Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_2
++    .locals 2
+ 
+-    if-eqz p2, :cond_1
++    iget-object p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+ 
+-    goto :goto_1
++    const-string/jumbo v0, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
+ 
+-    :cond_1
+-    move p1, v0
++    const-string/jumbo v1, "setmDNIeAccessibilityMode"
+ 
+-    :goto_1
+-    invoke-static {p1, p0}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite(ILjava/lang/String;)Z
++    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    move-result p0
++    new-instance p0, Ljava/lang/StringBuilder;
+ 
+-    if-eqz p0, :cond_2
++    const-string/jumbo v0, "setmDNIeAccessibilityMode("
+ 
+-    const/4 p0, 0x1
++    invoke-direct {p0, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    return p0
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ 
+-    :cond_2
+-    return v0
++    const-string p1, ", "
+ 
+-    :cond_3
+-    if-eqz p2, :cond_4
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    goto :goto_2
++    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+-    :cond_4
+-    move p1, v0
++    const-string p1, ")"
+ 
+-    :goto_2
+-    invoke-static {p1, v2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite(ILjava/lang/String;)Z
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    move-result p0
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+-    return p0
++    move-result-object p0
+ 
+-    :cond_5
+-    const-string p0, "/sys/class/backlight/panel/weakness_hbm_comp"
++    const-string/jumbo p1, "SemMdnieManagerService"
+ 
+-    invoke-static {p2, p0}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite(ILjava/lang/String;)Z
++    invoke-static {p1, p0}, Landroid/util/Slog;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    move-result p0
++    const/4 p0, 0x0
+ 
+     return p0
+-
+-    :cond_6
+-    return v0
+ .end method
+ 
+ .method public final setmDNIeColorBlind(Z[I)Z
+-    .locals 4
+-
+-    iget-object v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+-
+-    const-string/jumbo v1, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
+-
+-    const-string/jumbo v2, "setmDNIeColorBlind"
+-
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    const-string/jumbo v1, "setmDNIeColorBlind ("
+-
+-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+-    const-string v1, ")"
+-
+-    const-string/jumbo v2, "SemMdnieManagerService"
+-
+-    invoke-static {v0, v1, v2}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    iget-boolean p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mCurtainModeIsRunning:Z
+-
+-    const/4 v0, 0x0
+-
+-    if-nez p0, :cond_5
+-
+-    const-string p0, "/sys/class/mdnie/mdnie1/accessibility"
+-
+-    invoke-static {p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(Ljava/lang/String;)Z
+-
+-    move-result v1
+-
+-    const-string v2, "/sys/class/mdnie/mdnie/accessibility"
+-
+-    const/4 v3, 0x2
+-
+-    if-eqz v1, :cond_3
+-
+-    if-eqz p1, :cond_0
+-
+-    move v1, v3
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    move v1, v0
+-
+-    :goto_0
+-    invoke-static {v1, v2, p2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite_CB(ILjava/lang/String;[I)Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_2
+-
+-    if-eqz p1, :cond_1
++    .locals 1
+ 
+-    goto :goto_1
++    iget-object p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+ 
+-    :cond_1
+-    move v3, v0
++    const-string/jumbo p2, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
+ 
+-    :goto_1
+-    invoke-static {v3, p0, p2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite_CB(ILjava/lang/String;[I)Z
++    const-string/jumbo v0, "setmDNIeColorBlind"
+ 
+-    move-result p0
++    invoke-virtual {p0, p2, v0}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    if-eqz p0, :cond_2
++    new-instance p0, Ljava/lang/StringBuilder;
+ 
+-    const/4 p0, 0x1
++    const-string/jumbo p2, "setmDNIeColorBlind ("
+ 
+-    return p0
++    invoke-direct {p0, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    :cond_2
+-    return v0
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+-    :cond_3
+-    if-eqz p1, :cond_4
++    const-string p1, ")"
+ 
+-    move v0, v3
++    const-string/jumbo p2, "SemMdnieManagerService"
+ 
+-    :cond_4
+-    invoke-static {v0, v2, p2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite_CB(ILjava/lang/String;[I)Z
++    invoke-static {p0, p1, p2}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    move-result p0
++    const/4 p0, 0x0
+ 
+     return p0
+-
+-    :cond_5
+-    return v0
+ .end method
+ 
+ .method public final setmDNIeEmergencyMode(Z)Z
+@@ -4948,102 +4205,59 @@
+ .end method
+ 
+ .method public final setmDNIeNegative(Z)Z
+-    .locals 3
+-
+-    iget-object v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+-
+-    const-string/jumbo v1, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
+-
+-    const-string/jumbo v2, "setmDNIeNegative"
+-
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    const-string/jumbo v1, "setmDNIeNegative ("
+-
+-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+-    const-string v1, ")"
+-
+-    const-string/jumbo v2, "SemMdnieManagerService"
+-
+-    invoke-static {v0, v1, v2}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    iget-boolean p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mCurtainModeIsRunning:Z
+-
+-    const/4 v0, 0x0
+-
+-    if-nez p0, :cond_2
+-
+-    const-string p0, "/sys/class/mdnie/mdnie1/accessibility"
+-
+-    invoke-static {p0}, Lcom/android/server/BatteryService$$ExternalSyntheticOutline0;->m(Ljava/lang/String;)Z
+-
+-    move-result v1
+-
+-    const-string v2, "/sys/class/mdnie/mdnie/accessibility"
++    .locals 2
+ 
+-    if-eqz v1, :cond_1
++    iget-object p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+ 
+-    invoke-static {p1, v2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite(ILjava/lang/String;)Z
++    const-string/jumbo v0, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
+ 
+-    move-result v1
++    const-string/jumbo v1, "setmDNIeNegative"
+ 
+-    if-eqz v1, :cond_0
++    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    invoke-static {p1, p0}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite(ILjava/lang/String;)Z
++    new-instance p0, Ljava/lang/StringBuilder;
+ 
+-    move-result p0
++    const-string/jumbo v0, "setmDNIeNegative ("
+ 
+-    if-eqz p0, :cond_0
++    invoke-direct {p0, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    const/4 p0, 0x1
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+-    return p0
++    const-string p1, ")"
+ 
+-    :cond_0
+-    return v0
++    const-string/jumbo v0, "SemMdnieManagerService"
+ 
+-    :cond_1
+-    invoke-static {p1, v2}, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->sysfsWrite(ILjava/lang/String;)Z
++    invoke-static {p0, p1, v0}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    move-result p0
++    const/4 p0, 0x0
+ 
+     return p0
+-
+-    :cond_2
+-    return v0
+ .end method
+ 
+ .method public final setmDNIeScreenCurtain(Z)Z
+     .locals 4
+ 
+-    iget-object v0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+-
+-    const-string/jumbo v1, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
++    iget-object p0, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mContext:Landroid/content/Context;
+ 
+-    const-string/jumbo v2, "setmDNIeScreenCurtain"
++    const-string/jumbo v0, "com.samsung.android.permission.CHANGE_DISPLAY_COLOR"
+ 
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
++    const-string/jumbo v1, "setmDNIeScreenCurtain"
+ 
+-    new-instance v0, Ljava/lang/StringBuilder;
++    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    const-string/jumbo v1, "setmDNIeScreenCurtain ("
++    new-instance p0, Ljava/lang/StringBuilder;
+ 
+-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    const-string/jumbo v0, "setmDNIeScreenCurtain ("
+ 
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++    invoke-direct {p0, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    const-string v1, ")"
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+-    const-string/jumbo v2, "SemMdnieManagerService"
++    const-string v0, ")"
+ 
+-    invoke-static {v0, v1, v2}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)V
++    const-string/jumbo v1, "SemMdnieManagerService"
+ 
+-    iput-boolean p1, p0, Lcom/samsung/android/hardware/display/SemMdnieManagerService;->mCurtainModeIsRunning:Z
++    invoke-static {p0, v0, v1}, Lcom/android/server/HeapdumpWatcher$$ExternalSyntheticOutline0;->m(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)V
+ 
+     const/4 p0, 0x0
+ 
+diff --git a/smali_classes2/com/samsung/android/knox/custom/KnoxCustomManagerService.smali b/smali_classes2/com/samsung/android/knox/custom/KnoxCustomManagerService.smali
+index 2c445ee..4a47b98 100644
+--- a/smali_classes2/com/samsung/android/knox/custom/KnoxCustomManagerService.smali
++++ b/smali_classes2/com/samsung/android/knox/custom/KnoxCustomManagerService.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/knox/custom/KnoxCustomManagerService;
+ .super Lcom/samsung/android/knox/custom/IKnoxCustomManager$Stub;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Lcom/android/server/enterprise/EnterpriseServiceCallback;
+@@ -17865,11 +17861,9 @@
+ .method public final isDeXMode()Z
+     .locals 0
+ 
+-    iget-object p0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-static {p0}, Lcom/android/server/enterprise/utils/Utils;->isDexActivated(Landroid/content/Context;)Z
++    sget-object p0, Lcom/android/server/enterprise/utils/Utils;->HEX_DIGITS:[C
+ 
+-    move-result p0
++    const/4 p0, 0x0
+ 
+     return p0
+ .end method
+@@ -26938,55 +26932,49 @@
+ .end method
+ 
+ .method public final synthetic lambda$setLcdBacklightState$64(Z)Ljava/lang/Integer;
+-    .locals 3
++    .locals 2
+     .annotation system Ldalvik/annotation/Throws;
+         value = {
+             Ljava/lang/Exception;
+         }
+     .end annotation
+ 
+-    const/4 v0, 0x0
++    const/4 v0, -0x1
+ 
+     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+     move-result-object v0
+ 
+-    const/4 v1, -0x1
+-
+-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v1
+-
+     :try_start_0
+-    sget-boolean v2, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->forceLcdBacklightOffEnabled:Z
++    sget-boolean v1, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->forceLcdBacklightOffEnabled:Z
+ 
+-    if-eq p1, v2, :cond_0
++    if-eq p1, v1, :cond_0
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->setScreenCurtainDirect()I
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+ 
+-    :try_start_1
+-    sput-boolean p1, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->forceLcdBacklightOffEnabled:Z
+-    :try_end_1
+-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
++    const/4 p1, -0x6
+ 
+-    return-object v0
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object p0
++
++    return-object p0
+ 
+     :catch_0
+     move-exception p1
+ 
+     goto :goto_0
+ 
+-    :catch_1
+-    move-exception p1
++    :cond_0
++    const/4 p1, 0x0
+ 
+-    move-object v0, v1
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+-    goto :goto_0
++    move-result-object p0
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+-    :cond_0
+-    return-object v0
++    return-object p0
+ 
+     :goto_0
+     iput-object p1, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mPersistenceCause:Ljava/lang/Exception;
+@@ -30779,19 +30767,8 @@
+ 
+     :cond_0
+     :try_start_0
+-    iget-object v0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-static {v0}, Lcom/android/server/enterprise/utils/Utils;->isDexActivated(Landroid/content/Context;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    invoke-virtual {p0, v2, p1}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->setScreenTimeoutForDesktopMode(ZI)Z
+-
+-    goto :goto_0
++    sget-object v0, Lcom/android/server/enterprise/utils/Utils;->HEX_DIGITS:[C
+ 
+-    :cond_1
+     iget-object v0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+ 
+     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+@@ -30818,7 +30795,6 @@
+ 
+     invoke-virtual {p0, p1, v0}, Landroid/content/Context;->sendBroadcastAsUser(Landroid/content/Intent;Landroid/os/UserHandle;)V
+ 
+-    :goto_0
+     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+     move-result-object p0
+@@ -48058,25 +48032,8 @@
+     invoke-virtual {p0}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->enforceProKioskPermission()I
+ 
+     :goto_0
+-    iget-object v0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-static {v0}, Lcom/android/server/enterprise/utils/Utils;->isDexActivated(Landroid/content/Context;)Z
++    sget-object v0, Lcom/android/server/enterprise/utils/Utils;->HEX_DIGITS:[C
+ 
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    const-string p0, "KnoxCustomManagerService"
+-
+-    const-string p1, "Desktop mode is enabled."
+-
+-    invoke-static {p0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    const/4 p0, -0x1
+-
+-    return p0
+-
+-    :cond_1
+     iget-object v0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mInjector:Lcom/samsung/android/knox/custom/KnoxCustomManagerService$Injector;
+ 
+     new-instance v1, Lcom/samsung/android/knox/custom/KnoxCustomManagerService$$ExternalSyntheticLambda83;
+@@ -49815,213 +49772,27 @@
+ .end method
+ 
+ .method public final setScreenCurtainDirect()I
+-    .locals 9
++    .locals 1
+ 
+     iget-boolean v0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mKnoxCustomCurtainModeIsRunning:Z
+ 
+-    const/4 v1, 0x1
+-
+-    xor-int/2addr v0, v1
++    xor-int/lit8 v0, v0, 0x1
+ 
+     iput-boolean v0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mKnoxCustomCurtainModeIsRunning:Z
+ 
+-    iget-object v0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    const-string/jumbo v2, "mDNIe"
+-
+-    invoke-virtual {v0, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Lcom/samsung/android/hardware/display/SemMdnieManager;
+-
+-    iget-boolean v2, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mKnoxCustomCurtainModeIsRunning:Z
+-
+-    const/4 v3, 0x0
+-
+-    if-eqz v2, :cond_0
+-
+-    invoke-virtual {v0, v2}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeScreenCurtain(Z)Z
+-
+-    goto/16 :goto_4
+-
+-    :cond_0
+-    iget-object v2, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v2
+-
+-    const-string/jumbo v4, "high_contrast"
+-
+-    const/4 v5, -0x2
+-
+-    invoke-static {v2, v4, v3, v5}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+-
+-    move-result v2
+-
+-    if-ne v2, v1, :cond_1
+-
+-    move v2, v1
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    move v2, v3
+-
+-    :goto_0
+-    iget-object v4, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v4}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v4
+-
+-    const-string/jumbo v6, "color_blind"
+-
+-    invoke-static {v4, v6, v3, v5}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+-
+-    move-result v4
+-
+-    if-ne v4, v1, :cond_2
+-
+-    move v4, v1
+-
+-    goto :goto_1
+-
+-    :cond_2
+-    move v4, v3
+-
+-    :goto_1
+-    iget-object v6, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v6}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v6
+-
+-    const-string/jumbo v7, "greyscale_mode"
+-
+-    invoke-static {v6, v7, v3, v5}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+-
+-    move-result v6
+-
+-    if-ne v6, v1, :cond_3
+-
+-    move v6, v1
+-
+-    goto :goto_2
+-
+-    :cond_3
+-    move v6, v3
+-
+-    :goto_2
+-    iget-object v7, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v7}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object v7
+-
+-    const-string/jumbo v8, "powersaving_switch"
+-
+-    invoke-static {v7, v8, v3, v5}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+-
+-    move-result v5
+-
+-    if-ne v5, v1, :cond_4
+-
+-    move v5, v1
+-
+-    goto :goto_3
+-
+-    :cond_4
+-    move v5, v3
+-
+-    :goto_3
+-    if-eqz v2, :cond_5
+-
+-    if-eqz v6, :cond_5
+-
+-    const/4 p0, 0x5
+-
+-    invoke-virtual {v0, p0, v1}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeAccessibilityMode(IZ)Z
+-
+-    goto :goto_4
+-
+-    :cond_5
+-    if-eqz v5, :cond_6
+-
+-    const/16 p0, 0x9
+-
+-    :try_start_0
+-    new-array p0, p0, [I
+-
+-    fill-array-data p0, :array_0
+-
+-    invoke-virtual {v0, v1, p0}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeColorBlind(Z[I)Z
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_4
+-
+-    :catch_0
+-    move-exception p0
+-
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    goto :goto_4
+-
+-    :cond_6
+-    if-eqz v6, :cond_7
+-
+-    const/4 p0, 0x4
+-
+-    invoke-virtual {v0, p0, v1}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeAccessibilityMode(IZ)Z
+-
+-    goto :goto_4
+-
+-    :cond_7
+-    if-eqz v2, :cond_8
+-
+-    invoke-virtual {v0, v1}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeNegative(Z)Z
+-
+-    goto :goto_4
+-
+-    :cond_8
+-    if-eqz v4, :cond_9
+-
+-    new-instance v0, Landroid/content/Intent;
+-
+-    const-string/jumbo v1, "com.samsung.android.app.colorblind.ACTION_COLORBLIND_SWITCH_ON"
+-
+-    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+-
+     iget-object p0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
+ 
+-    sget-object v1, Landroid/os/UserHandle;->ALL:Landroid/os/UserHandle;
+-
+-    invoke-virtual {p0, v0, v1}, Landroid/content/Context;->sendBroadcastAsUser(Landroid/content/Intent;Landroid/os/UserHandle;)V
++    const-string/jumbo v0, "mDNIe"
+ 
+-    goto :goto_4
++    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+ 
+-    :cond_9
+-    iget-boolean p0, p0, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mKnoxCustomCurtainModeIsRunning:Z
++    move-result-object p0
+ 
+-    invoke-virtual {v0, p0}, Lcom/samsung/android/hardware/display/SemMdnieManager;->setmDNIeScreenCurtain(Z)Z
++    check-cast p0, Lcom/samsung/android/hardware/display/SemMdnieManager;
+ 
+-    :goto_4
+-    return v3
++    const/4 p0, -0x6
+ 
+-    :array_0
+-    .array-data 4
+-        0x4cb3
+-        0x4cb3
+-        0x4cb3
+-        0x9669
+-        0x9669
+-        0x9669
+-        0x1de2
+-        0x1de2
+-        0x1de2
+-    .end array-data
++    return p0
+ .end method
+ 
+ .method public final setScreenOffOnHomeLongPressState(Z)I
+@@ -54287,40 +54058,23 @@
+     invoke-virtual {v1}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->enforceProKioskPermission()I
+ 
+     :goto_0
+-    iget-object v3, v1, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mContext:Landroid/content/Context;
++    sget-object v3, Lcom/android/server/enterprise/utils/Utils;->HEX_DIGITS:[C
+ 
+-    invoke-static {v3}, Lcom/android/server/enterprise/utils/Utils;->isDexActivated(Landroid/content/Context;)Z
+-
+-    move-result v3
+-
+-    const-string v4, "KnoxCustomManagerService"
+-
+-    if-eqz v3, :cond_1
+-
+-    const-string v0, "Desktop mode is enabled."
+-
+-    invoke-static {v4, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    const/4 v0, -0x8
+-
+-    return v0
+-
+-    :cond_1
+     iget-object v3, v1, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mInjector:Lcom/samsung/android/knox/custom/KnoxCustomManagerService$Injector;
+ 
+-    new-instance v5, Lcom/samsung/android/knox/custom/KnoxCustomManagerService$$ExternalSyntheticLambda26;
++    new-instance v4, Lcom/samsung/android/knox/custom/KnoxCustomManagerService$$ExternalSyntheticLambda26;
+ 
+-    const/4 v6, 0x1
++    const/4 v5, 0x1
+ 
+-    invoke-direct {v5, v6}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService$$ExternalSyntheticLambda26;-><init>(I)V
++    invoke-direct {v4, v5}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService$$ExternalSyntheticLambda26;-><init>(I)V
+ 
+-    iput-object v1, v5, Lcom/samsung/android/knox/custom/KnoxCustomManagerService$$ExternalSyntheticLambda26;->f$0:Lcom/samsung/android/knox/custom/KnoxCustomManagerService;
++    iput-object v1, v4, Lcom/samsung/android/knox/custom/KnoxCustomManagerService$$ExternalSyntheticLambda26;->f$0:Lcom/samsung/android/knox/custom/KnoxCustomManagerService;
+ 
+     invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
+ 
+     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+-    invoke-static {v5}, Landroid/os/Binder;->withCleanCallingIdentity(Lcom/android/internal/util/FunctionalUtils$ThrowingSupplier;)Ljava/lang/Object;
++    invoke-static {v4}, Landroid/os/Binder;->withCleanCallingIdentity(Lcom/android/internal/util/FunctionalUtils$ThrowingSupplier;)Ljava/lang/Object;
+ 
+     move-result-object v3
+ 
+@@ -54330,7 +54084,9 @@
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_2
++    const-string v4, "KnoxCustomManagerService"
++
++    if-eqz v3, :cond_1
+ 
+     const-string/jumbo v0, "setProKioskState() - eSDK kiosk mode already enabled"
+ 
+@@ -54340,7 +54096,7 @@
+ 
+     return v0
+ 
+-    :cond_2
++    :cond_1
+     const/4 v3, -0x1
+ 
+     :try_start_0
+@@ -54348,7 +54104,7 @@
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_3
++    if-eqz v5, :cond_2
+ 
+     const-string/jumbo v0, "startProkioskMode() - Already in ProKiosk mode - Passcode not changed"
+ 
+@@ -54363,23 +54119,23 @@
+ 
+     goto :goto_1
+ 
+-    :cond_3
++    :cond_2
+     invoke-virtual/range {p0 .. p1}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->setHomeActivity(Ljava/lang/String;)I
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_4
++    if-eqz v5, :cond_3
+ 
+     return v5
+ 
+-    :cond_4
+-    if-eqz v2, :cond_6
++    :cond_3
++    if-eqz v2, :cond_5
+ 
+     invoke-virtual {v2}, Ljava/lang/String;->length()I
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_6
++    if-eqz v5, :cond_5
+ 
+     iget-object v6, v1, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->mEdmStorageProvider:Lcom/android/server/enterprise/storage/EdmStorageProvider;
+ 
+@@ -54427,22 +54183,22 @@
+ 
+     invoke-virtual {v1}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->closeSettingsApp()V
+ 
+-    if-eqz v0, :cond_5
++    if-eqz v0, :cond_4
+ 
+     invoke-virtual {v1}, Lcom/samsung/android/knox/custom/KnoxCustomManagerService;->launchProkioskHomeActivity()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_5
++    if-nez v0, :cond_4
+ 
+     return v3
+ 
+-    :cond_5
++    :cond_4
+     const/4 v0, 0x0
+ 
+     return v0
+ 
+-    :cond_6
++    :cond_5
+     const-string/jumbo v0, "setProKioskState() - Invalid passcode"
+ 
+     invoke-static {v4, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I

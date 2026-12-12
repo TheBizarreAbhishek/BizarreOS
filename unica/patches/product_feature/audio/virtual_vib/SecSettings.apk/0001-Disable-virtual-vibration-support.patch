@@ -1,0 +1,196 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Rebased for One UI 9
+---
+diff --git a/smali_classes3/com/samsung/android/settings/asbase/audio/SoundSettings$3.smali b/smali_classes3/com/samsung/android/settings/asbase/audio/SoundSettings$3.smali
+index 0310cf2..cec4e90 100644
+--- a/smali_classes3/com/samsung/android/settings/asbase/audio/SoundSettings$3.smali
++++ b/smali_classes3/com/samsung/android/settings/asbase/audio/SoundSettings$3.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/samsung/android/settings/asbase/audio/SoundSettings$3;
+ .super Lcom/android/settings/search/BaseSearchIndexProvider;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ 
+ # virtual methods
+@@ -218,12 +218,12 @@
+ 
+     if-eqz v1, :cond_1
+ 
+-    const v1, 0x7f1535b8
++    const v1, 0x7f1535b9
+ 
+     goto :goto_0
+ 
+     :cond_1
+-    const v1, 0x7f1535cc
++    const v1, 0x7f1535cd
+ 
+     :goto_0
+     new-instance v2, Lcom/android/settingslib/search/SearchIndexableRaw;
+@@ -234,12 +234,12 @@
+ 
+     if-eqz v3, :cond_2
+ 
+-    const v3, 0x7f15304a
++    const v3, 0x7f15304b
+ 
+     goto :goto_1
+ 
+     :cond_2
+-    const v3, 0x7f152e23
++    const v3, 0x7f152e24
+ 
+     :goto_1
+     invoke-virtual {p0, v3}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+@@ -262,7 +262,7 @@
+ 
+     move-result-object v2
+ 
+-    const v3, 0x7f152f82
++    const v3, 0x7f152f83
+ 
+     invoke-virtual {p0, v3}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+ 
+@@ -282,7 +282,7 @@
+ 
+     if-eqz p1, :cond_3
+ 
+-    const v3, 0x7f15186b
++    const v3, 0x7f15186c
+ 
+     :cond_3
+     invoke-virtual {p0, v3}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+diff --git a/smali_classes3/com/samsung/android/settings/asbase/reset/ResetSoundSystemFeedbackSettings$1.smali b/smali_classes3/com/samsung/android/settings/asbase/reset/ResetSoundSystemFeedbackSettings$1.smali
+index b1ff30a..ed4c7c4 100644
+--- a/smali_classes3/com/samsung/android/settings/asbase/reset/ResetSoundSystemFeedbackSettings$1.smali
++++ b/smali_classes3/com/samsung/android/settings/asbase/reset/ResetSoundSystemFeedbackSettings$1.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/samsung/android/settings/asbase/reset/ResetSoundSystemFeedbackSettings$1;
+ .super Lcom/samsung/android/settings/general/BaseResetSettingsData;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ 
+ # virtual methods
+diff --git a/smali_classes3/com/samsung/android/settings/asbase/vibration/VirtualVibrationSoundPreferenceController.smali b/smali_classes3/com/samsung/android/settings/asbase/vibration/VirtualVibrationSoundPreferenceController.smali
+index bdfa617..7c0d5fe 100644
+--- a/smali_classes3/com/samsung/android/settings/asbase/vibration/VirtualVibrationSoundPreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/asbase/vibration/VirtualVibrationSoundPreferenceController.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/settings/asbase/vibration/VirtualVibrationSoundPreferenceController;
+ .super Lcom/android/settings/core/TogglePreferenceController;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ # interfaces
+ .implements Lcom/android/settingslib/core/lifecycle/LifecycleObserver;
+@@ -94,7 +94,7 @@
+ 
+     move-result-object p1
+ 
+-    const v2, 0x7f153053
++    const v2, 0x7f153054
+ 
+     invoke-virtual {p1, v2}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+ 
+@@ -113,7 +113,7 @@
+ 
+     move-result-object p1
+ 
+-    const v2, 0x7f153052
++    const v2, 0x7f153053
+ 
+     invoke-virtual {p1, v2}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+ 
+@@ -303,7 +303,7 @@
+ .method public getSliceHighlightMenuRes()I
+     .locals 0
+ 
+-    const p0, 0x7f151ce9
++    const p0, 0x7f151cea
+ 
+     return p0
+ .end method
+diff --git a/smali_classes3/com/samsung/android/settings/eternal/provider/items/SoundItem.smali b/smali_classes3/com/samsung/android/settings/eternal/provider/items/SoundItem.smali
+index eec74c0..c2f96bf 100644
+--- a/smali_classes3/com/samsung/android/settings/eternal/provider/items/SoundItem.smali
++++ b/smali_classes3/com/samsung/android/settings/eternal/provider/items/SoundItem.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/samsung/android/settings/eternal/provider/items/SoundItem;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 a80d69b5b3c6774b5d54ae0c371079476415e344ab3461b127ef8e941ab74867"
++.source "qb/117602025 a31747c7542a0d272e2489e5a504bb83b84871fd8e4766a8bfb71f06cf616148"
+ 
+ # interfaces
+ .implements Lcom/samsung/android/settings/eternal/provider/items/Recoverable;
+@@ -818,10 +818,18 @@
+ 
+     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+ 
+-    invoke-static {p1, v3, v0, v1, p2}, Lcom/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem$$ExternalSyntheticOutline0;->m(Lcom/samsung/android/lib/episode/Scene$Builder;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/ArrayList;Ljava/lang/String;)Lcom/samsung/android/lib/episode/Scene$Builder;
++    invoke-virtual {p1, v3, v0}, Lcom/samsung/android/lib/episode/Scene$Builder;->addAttribute(Ljava/lang/String;Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
++
++    invoke-virtual {p1}, Lcom/samsung/android/lib/episode/Scene$Builder;->build()Lcom/samsung/android/lib/episode/Scene;
+ 
+     move-result-object p1
+ 
++    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    new-instance p1, Lcom/samsung/android/lib/episode/Scene$Builder;
++
++    invoke-direct {p1, p2}, Lcom/samsung/android/lib/episode/Scene$Builder;-><init>(Ljava/lang/String;)V
++
+     invoke-virtual {p1, p0}, Lcom/samsung/android/lib/episode/Scene$Builder;->setValue(Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
+ 
+     invoke-virtual {p1, v3, v0}, Lcom/samsung/android/lib/episode/Scene$Builder;->addAttribute(Ljava/lang/String;Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
+@@ -922,7 +930,7 @@
+     :sswitch_10
+     const-string p0, "/Settings/Sound/SeparateAppSoundDevice"
+ 
+-    goto :goto_0
++    goto/16 :goto_0
+ 
+     :sswitch_11
+     const-string v2, "/Settings/Sound/DialingKeypadVibration"
+@@ -991,10 +999,18 @@
+ 
+     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+ 
+-    invoke-static {p1, v3, v0, v1, p2}, Lcom/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem$$ExternalSyntheticOutline0;->m(Lcom/samsung/android/lib/episode/Scene$Builder;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/ArrayList;Ljava/lang/String;)Lcom/samsung/android/lib/episode/Scene$Builder;
++    invoke-virtual {p1, v3, v0}, Lcom/samsung/android/lib/episode/Scene$Builder;->addAttribute(Ljava/lang/String;Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
++
++    invoke-virtual {p1}, Lcom/samsung/android/lib/episode/Scene$Builder;->build()Lcom/samsung/android/lib/episode/Scene;
+ 
+     move-result-object p1
+ 
++    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    new-instance p1, Lcom/samsung/android/lib/episode/Scene$Builder;
++
++    invoke-direct {p1, p2}, Lcom/samsung/android/lib/episode/Scene$Builder;-><init>(Ljava/lang/String;)V
++
+     invoke-virtual {p1, p0}, Lcom/samsung/android/lib/episode/Scene$Builder;->setValue(Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
+ 
+     invoke-virtual {p1, v3, v0}, Lcom/samsung/android/lib/episode/Scene$Builder;->addAttribute(Ljava/lang/String;Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
+@@ -1030,10 +1046,18 @@
+ 
+     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+ 
+-    invoke-static {p1, v3, v0, v1, p2}, Lcom/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem$$ExternalSyntheticOutline0;->m(Lcom/samsung/android/lib/episode/Scene$Builder;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/ArrayList;Ljava/lang/String;)Lcom/samsung/android/lib/episode/Scene$Builder;
++    invoke-virtual {p1, v3, v0}, Lcom/samsung/android/lib/episode/Scene$Builder;->addAttribute(Ljava/lang/String;Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
++
++    invoke-virtual {p1}, Lcom/samsung/android/lib/episode/Scene$Builder;->build()Lcom/samsung/android/lib/episode/Scene;
+ 
+     move-result-object p1
+ 
++    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++
++    new-instance p1, Lcom/samsung/android/lib/episode/Scene$Builder;
++
++    invoke-direct {p1, p2}, Lcom/samsung/android/lib/episode/Scene$Builder;-><init>(Ljava/lang/String;)V
++
+     invoke-virtual {p1, p0}, Lcom/samsung/android/lib/episode/Scene$Builder;->setValue(Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;
+ 
+     invoke-virtual {p1, v3, v0}, Lcom/samsung/android/lib/episode/Scene$Builder;->addAttribute(Ljava/lang/String;Ljava/lang/Object;)Lcom/samsung/android/lib/episode/Scene$Builder;

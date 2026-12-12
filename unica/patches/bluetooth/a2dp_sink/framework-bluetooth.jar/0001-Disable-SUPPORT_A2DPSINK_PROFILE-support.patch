@@ -1,0 +1,17 @@
+diff --git a/smali/android/bluetooth/BluetoothAdapter.smali b/smali/android/bluetooth/BluetoothAdapter.smali
+--- a/smali/android/bluetooth/BluetoothAdapter.smali
++++ b/smali/android/bluetooth/BluetoothAdapter.smali
+@@ -16525,11 +16525,11 @@
+ 
+     sget-object v0, Landroid/bluetooth/BluetoothAdapter;->TAG:Ljava/lang/String;
+ 
+-    const-string v1, "semIsSinkServiceSupported : true"
++    const-string v1, "semIsSinkServiceSupported : false"
+ 
+     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    const/4 v0, 0x1
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method

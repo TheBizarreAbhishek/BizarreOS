@@ -1,0 +1,732 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Rebased for One UI 9
+---
+diff --git a/smali/com/android/server/biometrics/SemBioAnalyticsManager.smali b/smali/com/android/server/biometrics/SemBioAnalyticsManager.smali
+index 0521cbc..9a08af3 100644
+--- a/smali/com/android/server/biometrics/SemBioAnalyticsManager.smali
++++ b/smali/com/android/server/biometrics/SemBioAnalyticsManager.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/biometrics/SemBioAnalyticsManager;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields
+diff --git a/smali/com/android/server/biometrics/SemBiometricFeature.smali b/smali/com/android/server/biometrics/SemBiometricFeature.smali
+index 1527c24..7f788ad 100644
+--- a/smali/com/android/server/biometrics/SemBiometricFeature.smali
++++ b/smali/com/android/server/biometrics/SemBiometricFeature.smali
+@@ -1,6 +1,6 @@
+ .class public abstract Lcom/android/server/biometrics/SemBiometricFeature;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields
+@@ -167,9 +167,7 @@
+ 
+     sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_USE_AOSP_HAL:Z
+ 
+-    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
+-
+-    const-string/jumbo v0, "optical"
++    const-string/jumbo v0, "display"
+ 
+     const-string/jumbo v4, "SEC_FLOATING_FEATURE_BIOAUTH_CONFIG_FINGERPRINT_FEATURES"
+ 
+@@ -177,17 +175,25 @@
+ 
+     move-result v0
+ 
+-    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
++    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
+ 
+-    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
++    const-string/jumbo v0, "optical"
+ 
+-    const-string/jumbo v0, "side"
++    invoke-static {v4, v0}, Lcom/android/server/aod/AODConfig$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v0
++
++    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
++
++    const-string/jumbo v0, "ultrasonic"
+ 
+     invoke-static {v4, v0}, Lcom/android/server/aod/AODConfig$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/String;)Z
+ 
+     move-result v0
+ 
+-    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_SIDE:Z
++    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
++
++    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_SIDE:Z
+ 
+     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+ 
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali
+index 28d005b..81d7c11 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1.smali
+@@ -1,6 +1,6 @@
+ .class public final synthetic Lcom/android/server/biometrics/sensors/fingerprint/FingerprintService$$ExternalSyntheticLambda1;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Ljava/lang/Runnable;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali
+index bd920e1..f733a50 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/biometrics/sensors/fingerprint/FingerprintService$1;
+ .super Landroid/hardware/fingerprint/IFingerprintService$Stub;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$2.smali b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$2.smali
+index 62730e0..653465d 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$2.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$2.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/biometrics/sensors/fingerprint/FingerprintService$2;
+ .super Landroid/hardware/fingerprint/IFingerprintAuthenticatorsRegisteredCallback$Stub;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/SemFingerprintServiceExtImpl.smali b/smali/com/android/server/biometrics/sensors/fingerprint/SemFingerprintServiceExtImpl.smali
+index 28b6ed1..20fe3a6 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/SemFingerprintServiceExtImpl.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/SemFingerprintServiceExtImpl.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/android/server/biometrics/sensors/fingerprint/SemFingerprintServiceExtImpl;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Lcom/android/server/biometrics/sensors/fingerprint/SemFpAuthenticationListener;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/ServiceProvider.smali b/smali/com/android/server/biometrics/sensors/fingerprint/ServiceProvider.smali
+index 0d0a6a0..bb07c4b 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/ServiceProvider.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/ServiceProvider.smali
+@@ -1,6 +1,6 @@
+ .class public interface abstract Lcom/android/server/biometrics/sensors/fingerprint/ServiceProvider;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Lcom/android/server/biometrics/sensors/BiometricServiceProvider;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda10.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda10.smali
+index 2c9d5b6..0ba9036 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda10.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda10.smali
+@@ -1,6 +1,6 @@
+ .class public final synthetic Lcom/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda10;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Ljava/lang/Runnable;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali
+index 9a255da..4a43819 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali
+@@ -1,6 +1,6 @@
+ .class public final synthetic Lcom/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Ljava/lang/Runnable;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda9.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda9.smali
+index 0f5915c..590e7a2 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda9.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda9.smali
+@@ -1,6 +1,6 @@
+ .class public final synthetic Lcom/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda9;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Ljava/lang/Runnable;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.smali
+index 7004952..f9eb6cc 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Landroid/os/IBinder$DeathRecipient;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
+index 559b8e2..28df81f 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient;
+ .super Lcom/android/server/biometrics/sensors/EnrollClient;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Lcom/android/server/biometrics/sensors/fingerprint/SemUdfpsConstraintStatusListener;
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFpAidlResponseHandler$$ExternalSyntheticLambda8.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFpAidlResponseHandler$$ExternalSyntheticLambda8.smali
+index ad8c89e..6e21ec5 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFpAidlResponseHandler$$ExternalSyntheticLambda8.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFpAidlResponseHandler$$ExternalSyntheticLambda8.smali
+@@ -1,6 +1,6 @@
+ .class public final synthetic Lcom/android/server/biometrics/sensors/fingerprint/aidl/SemFpAidlResponseHandler$$ExternalSyntheticLambda8;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ # interfaces
+ .implements Ljava/lang/Runnable;
+diff --git a/smali/com/android/server/display/EarlyWakeUpManager.smali b/smali/com/android/server/display/EarlyWakeUpManager.smali
+index 7088509..402e58c 100644
+--- a/smali/com/android/server/display/EarlyWakeUpManager.smali
++++ b/smali/com/android/server/display/EarlyWakeUpManager.smali
+@@ -1,6 +1,6 @@
+ .class public final Lcom/android/server/display/EarlyWakeUpManager;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # instance fields
+@@ -56,10 +56,6 @@
+ 
+     if-nez p1, :cond_1
+ 
+-    sget-boolean p1, Lcom/android/server/power/PowerManagerUtil;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
+-
+-    if-nez p1, :cond_1
+-
+     sget-boolean p1, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_AOD_LIVE_CLOCK:Z
+ 
+     if-nez p1, :cond_1
+diff --git a/smali_classes2/com/android/server/power/PowerManagerUtil.smali b/smali_classes2/com/android/server/power/PowerManagerUtil.smali
+index ed64977..cea0d89 100644
+--- a/smali_classes2/com/android/server/power/PowerManagerUtil.smali
++++ b/smali_classes2/com/android/server/power/PowerManagerUtil.smali
+@@ -1,6 +1,6 @@
+ .class public abstract Lcom/android/server/power/PowerManagerUtil;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 782c298ef897ca296f09610659c9fa087f56aa960926a2b979fb27ce3ed926ce"
++.source "qb/117602025 dcf40baf899b91238b2c6347bac6b9d88b413ff96d9352558ac91c8c15f82d3d"
+ 
+ 
+ # static fields
+@@ -12,8 +12,6 @@
+ 
+ .field public static final LCD_FLASH_BRIGHTNESS:I
+ 
+-.field public static final SECURITY_FINGERPRINT_IN_DISPLAY:Z
+-
+ .field public static final SEC_FEATURE_AOD_BRIGHTNESS_ANIM:Z
+ 
+ .field public static final SEC_FEATURE_AOD_DISABLE_CLOCK_TRANSITION:Z
+@@ -133,9 +131,9 @@
+ 
+     move-result v1
+ 
+-    const/4 v2, 0x0
++    const/4 v2, 0x1
+ 
+-    const/4 v3, 0x1
++    const/4 v3, 0x0
+ 
+     if-nez v1, :cond_1
+ 
+@@ -158,13 +156,13 @@
+     goto :goto_0
+ 
+     :cond_0
+-    move v1, v2
++    move v1, v3
+ 
+     goto :goto_1
+ 
+     :cond_1
+     :goto_0
+-    move v1, v3
++    move v1, v2
+ 
+     :goto_1
+     const-string/jumbo v4, "dm1"
+@@ -194,13 +192,13 @@
+     goto :goto_2
+ 
+     :cond_2
+-    move v4, v2
++    move v4, v3
+ 
+     goto :goto_3
+ 
+     :cond_3
+     :goto_2
+-    move v4, v3
++    move v4, v2
+ 
+     :goto_3
+     const-string/jumbo v5, "e1"
+@@ -230,13 +228,13 @@
+     goto :goto_4
+ 
+     :cond_4
+-    move v5, v2
++    move v5, v3
+ 
+     goto :goto_5
+ 
+     :cond_5
+     :goto_4
+-    move v5, v3
++    move v5, v2
+ 
+     :goto_5
+     const-string/jumbo v6, "pa1"
+@@ -266,13 +264,13 @@
+     goto :goto_6
+ 
+     :cond_6
+-    move v6, v2
++    move v6, v3
+ 
+     goto :goto_7
+ 
+     :cond_7
+     :goto_6
+-    move v6, v3
++    move v6, v2
+ 
+     :goto_7
+     const-string/jumbo v7, "m1s"
+@@ -318,13 +316,13 @@
+     goto :goto_8
+ 
+     :cond_8
+-    move v0, v2
++    move v0, v3
+ 
+     goto :goto_9
+ 
+     :cond_9
+     :goto_8
+-    move v0, v3
++    move v0, v2
+ 
+     :goto_9
+     const-string v7, "5"
+@@ -339,12 +337,12 @@
+ 
+     if-ne v7, v8, :cond_a
+ 
+-    move v9, v3
++    move v9, v2
+ 
+     goto :goto_a
+ 
+     :cond_a
+-    move v9, v2
++    move v9, v3
+ 
+     :goto_a
+     sput-boolean v9, Lcom/android/server/power/PowerManagerUtil;->USE_PERSONAL_AUTO_BRIGHTNESS_V3:Z
+@@ -353,12 +351,12 @@
+ 
+     if-ne v7, v9, :cond_b
+ 
+-    move v7, v3
++    move v7, v2
+ 
+     goto :goto_b
+ 
+     :cond_b
+-    move v7, v2
++    move v7, v3
+ 
+     :goto_b
+     sput-boolean v7, Lcom/android/server/power/PowerManagerUtil;->USE_PERSONAL_AUTO_BRIGHTNESS_V4:Z
+@@ -393,19 +391,19 @@
+ 
+     if-nez v9, :cond_c
+ 
+-    move v7, v3
++    move v7, v2
+ 
+     goto :goto_c
+ 
+     :cond_c
+-    move v7, v2
++    move v7, v3
+ 
+     :goto_c
+     sput-boolean v7, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_USE_PMS_LOG:Z
+ 
+     const-string/jumbo v7, "ro.product.first_api_level"
+ 
+-    invoke-static {v7, v2}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {v7, v3}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+ 
+     move-result v9
+ 
+@@ -413,12 +411,12 @@
+ 
+     if-ge v9, v10, :cond_d
+ 
+-    move v9, v3
++    move v9, v2
+ 
+     goto :goto_d
+ 
+     :cond_d
+-    move v9, v2
++    move v9, v3
+ 
+     :goto_d
+     sput-boolean v9, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_LEGACY_PERFORMANCE_MODE:Z
+@@ -457,14 +455,14 @@
+ 
+     move-result v13
+ 
+-    if-ne v13, v3, :cond_e
++    if-ne v13, v2, :cond_e
+ 
+-    move v13, v3
++    move v13, v2
+ 
+     goto :goto_e
+ 
+     :cond_e
+-    move v13, v2
++    move v13, v3
+ 
+     :goto_e
+     sput-boolean v13, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_FULLSCREEN_AOD:Z
+@@ -491,12 +489,12 @@
+ 
+     if-nez v11, :cond_f
+ 
+-    move v11, v3
++    move v11, v2
+ 
+     goto :goto_f
+ 
+     :cond_f
+-    move v11, v2
++    move v11, v3
+ 
+     :goto_f
+     sput-boolean v11, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_AOD_LOOK_CHARGING_UI_ON_SUB_DISPLAY:Z
+@@ -511,14 +509,14 @@
+ 
+     move-result v11
+ 
+-    if-ne v11, v3, :cond_10
++    if-ne v11, v2, :cond_10
+ 
+-    move v11, v3
++    move v11, v2
+ 
+     goto :goto_10
+ 
+     :cond_10
+-    move v11, v2
++    move v11, v3
+ 
+     :goto_10
+     sput-boolean v11, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_AOD_BRIGHTNESS_ANIM:Z
+@@ -533,7 +531,7 @@
+ 
+     move-result v11
+ 
+-    const-string v12, "3"
++    const-string v12, "2"
+ 
+     invoke-static {v12}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ 
+@@ -555,24 +553,24 @@
+ 
+     if-ge v12, v8, :cond_12
+ 
+-    move v11, v3
++    move v11, v2
+ 
+     goto :goto_12
+ 
+     :cond_12
+-    move v11, v2
++    move v11, v3
+ 
+     :goto_12
+     sput-boolean v11, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_LCD_SUPPORT_PASSIVE_MODE:Z
+ 
+     if-ne v12, v8, :cond_13
+ 
+-    move v8, v3
++    move v8, v2
+ 
+     goto :goto_13
+ 
+     :cond_13
+-    move v8, v2
++    move v8, v3
+ 
+     :goto_13
+     sput-boolean v8, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_LCD_SUPPORT_ARR:Z
+@@ -740,13 +738,13 @@
+     goto :goto_14
+ 
+     :cond_14
+-    move v11, v2
++    move v11, v3
+ 
+     goto :goto_15
+ 
+     :cond_15
+     :goto_14
+-    move v11, v3
++    move v11, v2
+ 
+     :goto_15
+     sput-boolean v11, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_DUAL_DISPLAY:Z
+@@ -766,19 +764,17 @@
+     goto :goto_16
+ 
+     :cond_16
+-    move v0, v2
++    move v0, v3
+ 
+     goto :goto_17
+ 
+     :cond_17
+     :goto_16
+-    move v0, v3
++    move v0, v2
+ 
+     :goto_17
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_HQM_SEND_DPUC:Z
+ 
+-    sput-boolean v3, Lcom/android/server/power/PowerManagerUtil;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
+-
+     const-string/jumbo v0, "activeclock"
+ 
+     invoke-static {v9, v0}, Lcom/android/server/aod/AODConfig$$ExternalSyntheticOutline0;->m(Ljava/lang/String;Ljava/lang/String;)Z
+@@ -797,12 +793,12 @@
+ 
+     if-nez v0, :cond_18
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_18
+ 
+     :cond_18
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_18
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_AOD_DISABLE_CLOCK_TRANSITION:Z
+@@ -823,12 +819,12 @@
+ 
+     if-eqz v0, :cond_19
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_19
+ 
+     :cond_19
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_19
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_TABLET:Z
+@@ -871,12 +867,12 @@
+ 
+     if-lt v0, v1, :cond_1a
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_1a
+ 
+     :cond_1a
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_1a
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_BATTERY_NOTIFY_SCREEN_STATE:Z
+@@ -895,12 +891,12 @@
+ 
+     if-eq v0, v5, :cond_1b
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_1b
+ 
+     :cond_1b
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_1b
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_HBM:Z
+@@ -937,7 +933,7 @@
+ 
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_AOD:Z
+ 
+-    invoke-static {v7, v2}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {v7, v3}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+ 
+     move-result v0
+ 
+@@ -945,30 +941,30 @@
+ 
+     if-ge v0, v4, :cond_1c
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_1c
+ 
+     :cond_1c
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_1c
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_LEGACY_MISC_POWER_HAL:Z
+ 
+     if-eqz v11, :cond_1d
+ 
+-    invoke-static {v7, v2}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {v7, v3}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+ 
+     move-result v0
+ 
+     if-ge v0, v1, :cond_1d
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_1d
+ 
+     :cond_1d
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_1d
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_USE_LIGHTS_HAL_EXTENSION:Z
+@@ -983,7 +979,7 @@
+ 
+     if-eqz v8, :cond_1e
+ 
+-    invoke-static {v7, v2}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {v7, v3}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
+ 
+     move-result v0
+ 
+@@ -991,12 +987,12 @@
+ 
+     if-lt v0, v1, :cond_1e
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_1e
+ 
+     :cond_1e
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_1e
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_DISPLAY_STATE_CONCURRENCY:Z
+@@ -1007,14 +1003,14 @@
+ 
+     move-result v0
+ 
+-    if-ne v0, v3, :cond_1f
++    if-ne v0, v2, :cond_1f
+ 
+-    move v0, v3
++    move v0, v2
+ 
+     goto :goto_1f
+ 
+     :cond_1f
+-    move v0, v2
++    move v0, v3
+ 
+     :goto_1f
+     sput-boolean v0, Lcom/android/server/power/PowerManagerUtil;->SEC_FEATURE_SUPPORT_PRIVACY_DISPLAY:Z
+@@ -1027,7 +1023,7 @@
+ 
+     invoke-virtual {v0, v1}, Lcom/samsung/android/feature/SemFloatingFeature;->getInt(Ljava/lang/String;)I
+ 
+-    sput-boolean v3, Lcom/android/server/power/PowerManagerUtil;->USE_SEC_LONG_TERM_MODEL:Z
++    sput-boolean v2, Lcom/android/server/power/PowerManagerUtil;->USE_SEC_LONG_TERM_MODEL:Z
+ 
+     new-instance v0, Lcom/android/internal/util/RingBuffer;
+ 
+@@ -1043,7 +1039,7 @@
+ 
+     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+ 
+-    iput-boolean v2, v0, Lcom/android/server/power/PowerManagerUtil$ScreenOffProfiler;->mNeedSkip:Z
++    iput-boolean v3, v0, Lcom/android/server/power/PowerManagerUtil$ScreenOffProfiler;->mNeedSkip:Z
+ 
+     invoke-virtual {v0}, Lcom/android/server/power/PowerManagerUtil$ScreenOffProfiler;->clearAll()V
+ 
+@@ -1073,9 +1069,9 @@
+ 
+     new-instance v1, Landroid/os/HandlerThread;
+ 
+-    const-string/jumbo v2, "PmsFrameChecker"
++    const-string/jumbo v3, "PmsFrameChecker"
+ 
+-    invoke-direct {v1, v2}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
++    invoke-direct {v1, v3}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
+ 
+     sput-object v1, Lcom/android/server/power/PowerManagerUtil$ScreenOnProfiler;->mHandlerThread:Landroid/os/HandlerThread;
+ 
+@@ -1083,17 +1079,17 @@
+ 
+     new-instance v1, Landroid/os/Handler;
+ 
+-    sget-object v2, Lcom/android/server/power/PowerManagerUtil$ScreenOnProfiler;->mHandlerThread:Landroid/os/HandlerThread;
++    sget-object v3, Lcom/android/server/power/PowerManagerUtil$ScreenOnProfiler;->mHandlerThread:Landroid/os/HandlerThread;
+ 
+-    invoke-virtual {v2}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
++    invoke-virtual {v3}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
+ 
+-    move-result-object v2
++    move-result-object v3
+ 
+-    invoke-direct {v1, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++    invoke-direct {v1, v3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+ 
+     sput-object v1, Lcom/android/server/power/PowerManagerUtil$ScreenOnProfiler;->mHandler:Landroid/os/Handler;
+ 
+-    sput-boolean v3, Lcom/android/server/power/PowerManagerUtil$ScreenOnProfiler;->sInitialized:Z
++    sput-boolean v2, Lcom/android/server/power/PowerManagerUtil$ScreenOnProfiler;->sInitialized:Z
+ 
+     :cond_20
+     invoke-virtual {v0}, Lcom/android/server/power/PowerManagerUtil$ScreenOnProfiler;->clearAll()V

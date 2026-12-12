@@ -1,0 +1,116 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Disable eSE support (One UI 9)
+---
+diff --git a/smali/com/android/se/internal/UtilExtension.smali b/smali/com/android/se/internal/UtilExtension.smali
+index eb6eff6..8f5b37a 100644
+--- a/smali/com/android/se/internal/UtilExtension.smali
++++ b/smali/com/android/se/internal/UtilExtension.smali
+@@ -31,17 +31,9 @@
+ 
+     sput-object v0, Lcom/android/se/internal/UtilExtension;->DUMP_ID:[B
+ 
+-    const-string v0, "UT8.2U"
+-
+-    invoke-virtual {v0}, Ljava/lang/String;->isBlank()Z
+-
+-    move-result v0
+-
+-    xor-int/lit8 v0, v0, 0x1
++    const/4 v0, 0x0
+ 
+     sput-boolean v0, Lcom/android/se/internal/UtilExtension;->mSupportEseHal:Z
+ 
+-    const/4 v0, 0x0
+-
+     sput-boolean v0, Lcom/android/se/internal/UtilExtension;->mEsimEnabled:Z
+ 
+@@ -860,10 +852,10 @@
+     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    const-string v3, "eSE_COS: UT8.2U"
++    const-string v3, "eSE_COS: "
+ 
+     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    const-string v3, "eSE_Vendor: GEMALTO"
++    const-string v3, "eSE_Vendor: "
+ 
+     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+@@ -887,13 +879,12 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_2
++    if-eqz v2, :cond_1
+ 
+-    :cond_1
+     move v2, v4
+ 
+     goto :goto_0
+ 
+-    :cond_2
++    :cond_1
+     move v2, v1
+ 
+@@ -929,7 +920,7 @@
+ 
+     move-result v5
+ 
+-    if-nez v5, :cond_4
++    if-nez v5, :cond_3
+ 
+     const-string v5, "JP"
+ 
+@@ -937,16 +928,16 @@
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_3
++    if-eqz v5, :cond_2
+ 
+     goto :goto_1
+ 
+-    :cond_3
++    :cond_2
+     move v5, v1
+ 
+     goto :goto_2
+ 
+-    :cond_4
++    :cond_3
+     :goto_1
+     move v5, v4
+ 
+@@ -981,16 +972,16 @@
+ 
+     invoke-static {v0, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    if-nez p0, :cond_5
++    if-nez p0, :cond_4
+ 
+-    if-eqz v2, :cond_6
++    if-eqz v2, :cond_5
+ 
+-    if-nez v5, :cond_6
++    if-nez v5, :cond_5
+ 
+-    :cond_5
++    :cond_4
+     move v1, v4
+ 
+-    :cond_6
++    :cond_5
+     new-instance p0, Ljava/lang/StringBuilder;
+ 
+     const-string v2, "support eSE on SecureElementService: "
+@@ -1028,7 +1019,7 @@
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ 
+-    const-string v1, ", eSE_COS: UT8.2U"
++    const-string v1, ", eSE_COS: "
+ 
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 

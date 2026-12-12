@@ -1,0 +1,900 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Disable HDR Settings (One UI 9)
+---
+diff --git a/smali/com/android/providers/settings/SecUpgradeController.smali b/smali/com/android/providers/settings/SecUpgradeController.smali
+index 7a52c7a..1ad7934 100644
+--- a/smali/com/android/providers/settings/SecUpgradeController.smali
++++ b/smali/com/android/providers/settings/SecUpgradeController.smali
+@@ -1100,19 +1100,7 @@
+ 
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :goto_9
+-    const/4 v7, 0x1
+-
+-    const-string v8, "android"
+-
+-    const-string v4, "hdr_effect"
+-
+-    const-string v5, "0"
+-
+-    const/4 v6, 0x0
+-
+-    invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+-
++    :goto_9
+     invoke-static {}, Landroid/os/FactoryTest;->isFactoryBinary()Z
+ 
+     move-result v1
+@@ -9063,10 +9050,10 @@
+ 
+     move-result-object v1
+ 
+-    if-eqz v4, :cond_3a
++    if-eqz v4, :cond_39
+ 
+     if-nez v3, :cond_0
+ 
+-    goto/16 :goto_c
++    goto/16 :goto_b
+ 
+     :cond_0
+@@ -9820,56 +9807,24 @@
+     :cond_19
+     move-object/from16 v10, v26
+ 
+-    :goto_8
+-    const-string v1, "ead_enabled"
+-
+-    invoke-virtual {v2, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_1a
+-
+-    const/4 v8, 0x1
+-
+-    const-string v9, "android"
+-
+-    const-string v5, "ead_enabled"
+-
+-    const-string v6, "0"
+-
+-    const/4 v7, 0x0
+-
+-    move-object v4, v2
+-
+-    invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+-
+-    goto :goto_9
+-
+-    :cond_1a
+-    move-object v4, v2
+-
+-    :goto_9
++    :goto_8
+     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+ 
+     move-result-object v1
+ 
+-    const-string v2, "SEC_FLOATING_FEATURE_LCD_CONFIG_VIVIDNESS"
++    const-string v4, "SEC_FLOATING_FEATURE_LCD_CONFIG_VIVIDNESS"
+ 
+-    invoke-virtual {v1, v2}, Lcom/samsung/android/feature/SemFloatingFeature;->getInt(Ljava/lang/String;)I
++    invoke-virtual {v1, v4}, Lcom/samsung/android/feature/SemFloatingFeature;->getInt(Ljava/lang/String;)I
+ 
+     move-result v1
+ 
+-    const/4 v2, 0x1
++    const/4 v12, 0x1
+ 
+-    if-ne v1, v2, :cond_1b
++    if-ne v1, v12, :cond_1a
+ 
+     const-string v1, "vividness_intensity"
+ 
+-    invoke-virtual {v4, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v2, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+     move-result-object v1
+ 
+@@ -9883,7 +9835,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_1b
++    if-eqz v1, :cond_1a
+ 
+     const/4 v8, 0x1
+ 
+@@ -9896,30 +9848,30 @@
+ 
+     const/4 v7, 0x0
+ 
+-    invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
++    move-object v4, v2
+ 
+-    :cond_1b
+-    move-object v1, v4
++    invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
++    :cond_1a
++    iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
+ 
+-    if-nez v4, :cond_22
++    if-nez v1, :cond_21
+ 
+-    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mDeviceId:I
++    iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mDeviceId:I
+ 
+-    if-nez v4, :cond_22
++    if-nez v1, :cond_21
+ 
+-    const-string v4, "dbsc_consent_tnc_country"
++    const-string v1, "dbsc_consent_tnc_country"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_1c
++    if-eqz v1, :cond_1b
+ 
+     const/4 v7, 0x1
+ 
+@@ -9938,17 +9890,17 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_1c
+-    const-string v4, "dbsc_consent_tnc_agree_value"
++    :cond_1b
++    const-string v1, "dbsc_consent_tnc_agree_value"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_1d
++    if-eqz v1, :cond_1c
+ 
+     const/4 v7, 0x1
+ 
+@@ -9966,17 +9918,17 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_1d
+-    const-string v4, "dbsc_consent_tnc_agree_date"
++    :cond_1c
++    const-string v1, "dbsc_consent_tnc_agree_date"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_1e
++    if-eqz v1, :cond_1d
+ 
+     const/4 v7, 0x1
+ 
+@@ -9994,17 +9946,17 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_1e
+-    const-string v4, "dbsc_consent_customized_service_agree_value"
++    :cond_1d
++    const-string v1, "dbsc_consent_customized_service_agree_value"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_1f
++    if-eqz v1, :cond_1e
+ 
+     const/4 v7, 0x1
+ 
+@@ -10022,17 +9974,17 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_1f
+-    const-string v4, "dbsc_consent_customized_service_agree_date"
++    :cond_1e
++    const-string v1, "dbsc_consent_customized_service_agree_date"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_20
++    if-eqz v1, :cond_1f
+ 
+     const/4 v7, 0x1
+ 
+@@ -10050,17 +10002,17 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_20
+-    const-string v4, "dbsc_consent_personal_ad_agree_value"
++    :cond_1f
++    const-string v1, "dbsc_consent_personal_ad_agree_value"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_21
++    if-eqz v1, :cond_20
+ 
+     const/4 v7, 0x1
+ 
+@@ -10078,17 +10030,17 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_21
+-    const-string v4, "dbsc_consent_personal_ad_agree_date"
++    :cond_20
++    const-string v1, "dbsc_consent_personal_ad_agree_date"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_22
++    if-eqz v1, :cond_21
+ 
+     const/4 v7, 0x1
+ 
+@@ -10106,17 +10058,17 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_22
++    :cond_21
+     const-string v5, "app_shortcuts_command_a"
+ 
+-    invoke-virtual {v1, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v2, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_23
++    if-eqz v1, :cond_22
+ 
+     const/4 v8, 0x0
+ 
+@@ -10129,16 +10081,16 @@
+ 
+     const/4 v7, 0x0
+ 
+-    move-object v4, v1
++    move-object v4, v2
+ 
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    goto :goto_a
++    goto :goto_9
+ 
+-    :cond_23
+-    move-object v4, v1
++    :cond_22
++    move-object v4, v2
+ 
+-    :goto_a
++    :goto_9
+     const-string v5, "app_shortcuts_command_b"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10151,7 +10103,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_24
++    if-eqz v1, :cond_23
+ 
+     const/4 v8, 0x0
+ 
+@@ -10165,6 +10117,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_24
++    :cond_23
+     const-string v5, "app_shortcuts_command_c"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10177,7 +10129,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_25
++    if-eqz v1, :cond_24
+ 
+     const/4 v8, 0x0
+ 
+@@ -10191,6 +10143,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_25
++    :cond_24
+     const-string v5, "app_shortcuts_command_d"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10203,7 +10155,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_26
++    if-eqz v1, :cond_25
+ 
+     const/4 v8, 0x0
+ 
+@@ -10217,6 +10169,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_26
++    :cond_25
+     const-string v5, "app_shortcuts_command_e"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10229,7 +10181,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_27
++    if-eqz v1, :cond_26
+ 
+     const/4 v8, 0x0
+ 
+@@ -10243,6 +10195,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_27
++    :cond_26
+     const-string v1, "app_shortcuts_command_f"
+ 
+     invoke-virtual {v4, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10255,7 +10207,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_28
++    if-eqz v1, :cond_27
+ 
+     const/4 v8, 0x0
+ 
+@@ -10271,6 +10223,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_28
++    :cond_27
+     const-string v5, "app_shortcuts_command_h"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10283,7 +10235,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_29
++    if-eqz v1, :cond_28
+ 
+     const/4 v8, 0x0
+ 
+@@ -10297,6 +10249,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_29
++    :cond_28
+     const-string v1, "app_shortcuts_command_i"
+ 
+     invoke-virtual {v4, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10309,7 +10261,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2a
++    if-eqz v1, :cond_29
+ 
+     const/4 v8, 0x0
+ 
+@@ -10325,6 +10277,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_2a
++    :cond_29
+     const-string v1, "app_shortcuts_command_j"
+ 
+     invoke-virtual {v4, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10337,7 +10289,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2b
++    if-eqz v1, :cond_2a
+ 
+     const/4 v8, 0x0
+ 
+@@ -10353,6 +10305,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_2b
++    :cond_2a
+     const-string v5, "app_shortcuts_command_k"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10365,7 +10317,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2c
++    if-eqz v1, :cond_2b
+ 
+     const/4 v8, 0x0
+ 
+@@ -10379,6 +10331,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_2c
++    :cond_2b
+     const-string v5, "app_shortcuts_command_m"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10391,7 +10343,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2d
++    if-eqz v1, :cond_2c
+ 
+     const/4 v8, 0x0
+ 
+@@ -10405,6 +10357,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_2d
++    :cond_2c
+     const-string v5, "app_shortcuts_command_p"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10417,7 +10369,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2e
++    if-eqz v1, :cond_2d
+ 
+     const/4 v8, 0x0
+ 
+@@ -10431,6 +10383,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_2e
++    :cond_2d
+     const-string v1, "app_shortcuts_command_r"
+ 
+     invoke-virtual {v4, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10443,7 +10395,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2f
++    if-eqz v1, :cond_2e
+ 
+     const/4 v8, 0x0
+ 
+@@ -10459,6 +10411,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_2f
++    :cond_2e
+     const-string v5, "app_shortcuts_command_s"
+ 
+     invoke-virtual {v4, v5}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10471,7 +10423,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_30
++    if-eqz v1, :cond_2f
+ 
+     const/4 v8, 0x0
+ 
+@@ -10485,6 +10437,6 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_30
++    :cond_2f
+     const-string v1, "app_shortcuts_command_z"
+ 
+     invoke-virtual {v4, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10497,7 +10449,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_31
++    if-eqz v1, :cond_30
+ 
+     const/4 v8, 0x0
+ 
+@@ -10513,14 +10465,14 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_31
++    :cond_30
+     const-string v1, "DCM"
+ 
+-    iget-object v5, v0, Lcom/android/providers/settings/SecUpgradeController;->mSalesCode:Ljava/lang/String;
++    iget-object v2, v0, Lcom/android/providers/settings/SecUpgradeController;->mSalesCode:Ljava/lang/String;
+ 
+-    invoke-virtual {v1, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_33
++    if-eqz v1, :cond_32
+ 
+     const-string v1, "motion_merged_mute_pause"
+@@ -10534,7 +10486,7 @@
+     invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v5
++    move-result v2
+ 
+-    if-nez v5, :cond_33
++    if-nez v2, :cond_32
+ 
+     invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->getValue()Ljava/lang/String;
+@@ -10548,19 +10500,19 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_33
++    if-eqz v1, :cond_32
+ 
+     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+ 
+     move-result-object v1
+ 
+-    const-string v5, "SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_MOTION_PALM_TOUCH"
++    const-string v2, "SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_MOTION_PALM_TOUCH"
+ 
+-    invoke-virtual {v1, v5}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v1, v2}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_32
++    if-eqz v1, :cond_31
+ 
+     const/4 v8, 0x1
+ 
+@@ -10577,17 +10529,17 @@
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_32
++    :cond_31
+     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+ 
+     move-result-object v1
+ 
+-    const-string v5, "SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_MOTION_TRUN_OVER"
++    const-string v2, "SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_MOTION_TRUN_OVER"
+ 
+-    invoke-virtual {v1, v5}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v1, v2}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_33
++    if-eqz v1, :cond_32
+ 
+     const/4 v8, 0x1
+ 
+@@ -10603,26 +10555,26 @@
+ 
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_33
+-    move-object v1, v4
++    :cond_32
++    move-object v2, v4
+ 
+     invoke-static {}, Lcom/samsung/android/providers/settings/Utils;->isSupportSearcle()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_34
++    if-eqz v1, :cond_33
+ 
+-    const-string v4, "touch_and_hold_to_search"
++    const-string v1, "touch_and_hold_to_search"
+ 
+-    invoke-virtual {v10, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v10, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_34
++    if-eqz v1, :cond_33
+ 
+     const/4 v9, 0x1
+ 
+@@ -10642,19 +10594,19 @@
+ 
+     invoke-virtual/range {v5 .. v10}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    goto :goto_b
++    goto :goto_a
+ 
+-    :cond_34
++    :cond_33
+     move-object v5, v10
+ 
+-    :goto_b
+-    iget-object v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mContext:Landroid/content/Context;
++    :goto_a
++    iget-object v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mContext:Landroid/content/Context;
+ 
+-    invoke-static {v4}, Lcom/samsung/android/providers/settings/Utils;->isWifiOnly(Landroid/content/Context;)Z
++    invoke-static {v1}, Lcom/samsung/android/providers/settings/Utils;->isWifiOnly(Landroid/content/Context;)Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_35
++    if-eqz v1, :cond_34
+ 
+     const/4 v9, 0x1
+ 
+@@ -10671,27 +10623,27 @@
+     invoke-virtual/range {v5 .. v10}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_35
+-    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
++    :cond_34
++    iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
+ 
+-    if-nez v4, :cond_36
++    if-nez v1, :cond_35
+ 
+-    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mDeviceId:I
++    iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mDeviceId:I
+ 
+-    if-nez v4, :cond_36
++    if-nez v1, :cond_35
+ 
+-    iget-object v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mContext:Landroid/content/Context;
++    iget-object v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mContext:Landroid/content/Context;
+ 
+-    invoke-static {v4}, Lcom/samsung/android/providers/settings/Utils;->isWifiOnly(Landroid/content/Context;)Z
++    invoke-static {v1}, Lcom/samsung/android/providers/settings/Utils;->isWifiOnly(Landroid/content/Context;)Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_36
++    if-eqz v1, :cond_35
+ 
+     invoke-static {}, Lcom/samsung/android/providers/settings/Utils;->isChinaModel()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_36
++    if-eqz v1, :cond_35
+ 
+     const/4 v7, 0x1
+ 
+@@ -10709,25 +10661,25 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_36
+-    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
++    :cond_35
++    iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
+ 
+-    iget v5, v0, Lcom/android/providers/settings/SecUpgradeController;->mDeviceId:I
++    iget v4, v0, Lcom/android/providers/settings/SecUpgradeController;->mDeviceId:I
+ 
+-    if-nez v4, :cond_37
++    if-nez v1, :cond_36
+ 
+-    if-nez v5, :cond_37
++    if-nez v4, :cond_36
+ 
+-    const-string v4, "uplink_latency_optimizer"
++    const-string v1, "uplink_latency_optimizer"
+ 
+-    invoke-virtual {v3, v4}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v3, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    invoke-virtual {v4}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-eqz v4, :cond_37
++    if-eqz v1, :cond_36
+ 
+     const/4 v7, 0x1
+ 
+@@ -10746,29 +10698,29 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_37
++    :cond_36
+     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+ 
+-    move-result-object v4
++    move-result-object v1
+ 
+-    const-string v5, "SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_FULLSCREEN"
++    const-string v4, "SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_FULLSCREEN"
+ 
+-    invoke-virtual {v4, v5}, Lcom/samsung/android/feature/SemFloatingFeature;->getInt(Ljava/lang/String;)I
++    invoke-virtual {v1, v4}, Lcom/samsung/android/feature/SemFloatingFeature;->getInt(Ljava/lang/String;)I
+ 
+-    move-result v4
++    move-result v1
+ 
+-    if-lt v4, v2, :cond_38
++    if-lt v1, v12, :cond_37
+ 
+-    const-string v2, "aod_show_lockscreen_wallpaper"
++    const-string v1, "aod_show_lockscreen_wallpaper"
+ 
+-    invoke-virtual {v1, v2}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
++    invoke-virtual {v2, v1}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+-    invoke-virtual {v2}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
++    invoke-virtual {v1}, Lcom/android/providers/settings/SettingsState$Setting;->isNull()Z
+ 
+-    move-result v2
++    move-result v1
+ 
+-    if-eqz v2, :cond_38
++    if-eqz v1, :cond_37
+ 
+     const/4 v8, 0x0
+ 
+@@ -10784,17 +10736,17 @@
+ 
+     const/4 v7, 0x0
+ 
+-    move-object v4, v1
++    move-object v4, v2
+ 
+     invoke-virtual/range {v4 .. v9}, Lcom/android/providers/settings/SettingsState;->insertSettingLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_38
++    :cond_37
+     iget v1, v0, Lcom/android/providers/settings/SecUpgradeController;->mUserId:I
+ 
+-    if-nez v1, :cond_3a
++    if-nez v1, :cond_39
+ 
+     iget v0, v0, Lcom/android/providers/settings/SecUpgradeController;->mDeviceId:I
+ 
+-    if-nez v0, :cond_3a
++    if-nez v0, :cond_39
+ 
+     const-string v0, "flex_mode_panel_enabled"
+@@ -10810,7 +10762,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_39
++    if-eqz v0, :cond_38
+ 
+     const/4 v7, 0x1
+ 
+@@ -10826,6 +10778,6 @@
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_39
++    :cond_38
+     const-string v0, "flex_mode_scroll_wheel_pos"
+ 
+     invoke-virtual {v3, v0}, Lcom/android/providers/settings/SettingsState;->getSettingLocked(Ljava/lang/String;)Lcom/android/providers/settings/SettingsState$Setting;
+@@ -10838,7 +10790,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_3a
++    if-eqz v0, :cond_39
+ 
+     const/4 v7, 0x1
+ 
+@@ -10853,8 +10805,8 @@
+ 
+     invoke-virtual/range {v3 .. v8}, Lcom/android/providers/settings/SettingsState;->insertSettingOverrideableByRestoreLocked(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Z
+ 
+-    :cond_3a
+-    :goto_c
++    :cond_39
++    :goto_b
+     return-void
+ .end method
+ 

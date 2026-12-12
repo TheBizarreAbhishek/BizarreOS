@@ -1,0 +1,415 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+Subject: [PATCH] Rebased for One UI 9
+---
+diff --git a/smali/com/samsung/android/server/wifi/SemWifiManagerProxy.smali b/smali/com/samsung/android/server/wifi/SemWifiManagerProxy.smali
+index b55bb81..27c17f9 100644
+--- a/smali/com/samsung/android/server/wifi/SemWifiManagerProxy.smali
++++ b/smali/com/samsung/android/server/wifi/SemWifiManagerProxy.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/server/wifi/SemWifiManagerProxy;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 edc2fce1d2bd9775bb7ad64df18aa123d04e24945344364539e92b60c27a76b4"
++.source "qb/117602025 658deb521de747b8fd2797aea0fdbf4e39b52120978a35fca88c8fcce2d62fb7"
+ 
+ 
+ # static fields
+@@ -2402,7 +2402,7 @@
+ .method public isWifiApSmartPrioritySupported()Z
+     .locals 0
+ 
+-    const/4 p0, 0x1
++    const/4 p0, 0x0
+ 
+     return p0
+ .end method
+diff --git a/smali/com/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler.smali b/smali/com/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler.smali
+index 69c24e9..f915dbe 100644
+--- a/smali/com/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler.smali
++++ b/smali/com/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 edc2fce1d2bd9775bb7ad64df18aa123d04e24945344364539e92b60c27a76b4"
++.source "qb/117602025 658deb521de747b8fd2797aea0fdbf4e39b52120978a35fca88c8fcce2d62fb7"
+ 
+ 
+ # static fields
+@@ -198,136 +198,122 @@
+ .method public resetHotspotSettings()V
+     .locals 6
+ 
+-    const-string v0, "disabling traffic priority"
+-
+-    const-string v1, "SemSettingsSoftResetHandler"
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    sget-object v0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->CONFIGOPBRANDINGFORMOBILEAP:Ljava/lang/String;
+ 
+-    iget-object v0, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
++    const-string v1, "TMO"
+ 
+-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+-    move-result-object v0
++    move-result v1
+ 
+-    const-string v2, "wifi_ap_smart_priority_enable"
++    const-string v2, "SemSettingsSoftResetHandler"
+ 
+     const/4 v3, 0x0
+ 
+-    invoke-static {v0, v2, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-
+-    sget-object v0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->CONFIGOPBRANDINGFORMOBILEAP:Ljava/lang/String;
+-
+-    const-string v2, "TMO"
+-
+-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v2
+-
+-    if-nez v2, :cond_0
++    if-nez v1, :cond_0
+ 
+-    const-string v2, "NEWCO"
++    const-string v1, "NEWCO"
+ 
+-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+-    move-result v2
++    move-result v1
+ 
+-    if-eqz v2, :cond_1
++    if-eqz v1, :cond_1
+ 
+     :cond_0
+-    const-string v2, "disabling autohotspot"
++    const-string v1, "disabling autohotspot"
+ 
+-    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    iget-object v2, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
++    iget-object v1, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+     const-string v4, "wifi_ap_smart_tethering_settings"
+ 
+-    invoke-static {v2, v4, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v1, v4, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     :cond_1
+     invoke-static {}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getInstance()Lcom/samsung/android/server/wifi/SemWifiInjector;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+-    invoke-virtual {v2}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getWifiManagerProxy()Lcom/samsung/android/server/wifi/SemWifiManagerProxy;
++    invoke-virtual {v1}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getWifiManagerProxy()Lcom/samsung/android/server/wifi/SemWifiManagerProxy;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+-    invoke-virtual {v2}, Lcom/samsung/android/server/wifi/SemWifiManagerProxy;->isSemWifiApGuestModeSupported()Z
++    invoke-virtual {v1}, Lcom/samsung/android/server/wifi/SemWifiManagerProxy;->isSemWifiApGuestModeSupported()Z
+ 
+-    move-result v2
++    move-result v1
+ 
+-    if-eqz v2, :cond_2
++    if-eqz v1, :cond_2
+ 
+-    const-string v2, "disabling guest mode also"
++    const-string v1, "disabling guest mode also"
+ 
+-    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     invoke-static {}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getInstance()Lcom/samsung/android/server/wifi/SemWifiInjector;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+-    invoke-virtual {v2}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getSemSoftApConfiguration()Lcom/samsung/android/server/wifi/ap/SemSoftApConfiguration;
++    invoke-virtual {v1}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getSemSoftApConfiguration()Lcom/samsung/android/server/wifi/ap/SemSoftApConfiguration;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+-    invoke-virtual {v2, v3}, Lcom/samsung/android/server/wifi/ap/SemSoftApConfiguration;->setWifiApGuestModeEnabled(Z)V
++    invoke-virtual {v1, v3}, Lcom/samsung/android/server/wifi/ap/SemSoftApConfiguration;->setWifiApGuestModeEnabled(Z)V
+ 
+     :cond_2
+-    iget-object v2, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
++    iget-object v1, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+     const-string v4, "wifi_ap_last_2g_channel"
+ 
+-    invoke-static {v2, v4, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v1, v4, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+-    iget-object v2, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
++    iget-object v1, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+     const-string v4, "wifi_ap_disable_random_mac"
+ 
+-    invoke-static {v2, v4, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v1, v4, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     invoke-static {}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getInstance()Lcom/samsung/android/server/wifi/SemWifiInjector;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+-    invoke-virtual {v2}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getWifiApChipInfo()Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;
++    invoke-virtual {v1}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getWifiApChipInfo()Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;
+ 
+-    move-result-object v2
++    move-result-object v1
+ 
+     const/4 v4, 0x1
+ 
+-    invoke-virtual {v2, v4}, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->supportThisSoftApFeature(I)Z
++    invoke-virtual {v1, v4}, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->supportThisSoftApFeature(I)Z
+ 
+-    move-result v2
++    move-result v1
+ 
+-    if-eqz v2, :cond_4
++    if-eqz v1, :cond_4
+ 
+-    const-string v2, "SBM"
++    const-string v1, "SBM"
+ 
+-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+ 
+     move-result v0
+ 
+-    iget-object v2, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
++    iget-object v1, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
+ 
+     const-string v5, "wifi_ap_11ax_mode_checked"
+ 
+     if-eqz v0, :cond_3
+ 
+-    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object v0
+ 
+@@ -336,7 +322,7 @@
+     goto :goto_0
+ 
+     :cond_3
+-    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object v0
+ 
+@@ -368,16 +354,16 @@
+ 
+     move-result v0
+ 
+-    iget-object v2, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mWifiApServiceImpl:Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;
++    iget-object v1, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mWifiApServiceImpl:Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;
+ 
+     if-eqz v0, :cond_5
+ 
+-    invoke-virtual {v2, v3}, Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;->setWifiSharingEnabled(Z)Z
++    invoke-virtual {v1, v3}, Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;->setWifiSharingEnabled(Z)Z
+ 
+     goto :goto_1
+ 
+     :cond_5
+-    invoke-virtual {v2, v4}, Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;->setWifiSharingEnabled(Z)Z
++    invoke-virtual {v1, v4}, Lcom/samsung/android/server/wifi/ap/SemWifiApServiceImpl;->setWifiSharingEnabled(Z)Z
+ 
+     :cond_6
+     :goto_1
+@@ -391,13 +377,13 @@
+ 
+     move-result-object v0
+ 
+-    iget v2, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->DEFAULT_TIMEOUT_MOBILEAP:I
++    iget v1, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->DEFAULT_TIMEOUT_MOBILEAP:I
+ 
+-    div-int/lit8 v2, v2, 0x3c
++    div-int/lit8 v1, v1, 0x3c
+ 
+     const-string v5, "wifi_ap_timeout_setting"
+ 
+-    invoke-static {v0, v5, v2}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v0, v5, v1}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     iget-object v0, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
+ 
+@@ -405,9 +391,9 @@
+ 
+     move-result-object v0
+ 
+-    const-string v2, "wifi_ap_mobile_data_limit"
++    const-string v1, "wifi_ap_mobile_data_limit"
+ 
+-    invoke-static {v0, v2, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v0, v1, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     iget-object v0, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
+ 
+@@ -415,11 +401,11 @@
+ 
+     move-result-object v0
+ 
+-    const-string v2, "wifi_ap_mobile_data_limit_value"
++    const-string v1, "wifi_ap_mobile_data_limit_value"
+ 
+     const/4 v5, 0x0
+ 
+-    invoke-static {v0, v2, v5}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++    invoke-static {v0, v1, v5}, Landroid/provider/Settings$Secure;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
+ 
+     iget-object v0, p0, Lcom/samsung/android/server/wifi/ap/SemSettingsSoftResetHandler;->mContext:Landroid/content/Context;
+ 
+@@ -427,9 +413,9 @@
+ 
+     move-result-object v0
+ 
+-    const-string v2, "wifi_ap_pmf_checked"
++    const-string v1, "wifi_ap_pmf_checked"
+ 
+-    invoke-static {v0, v2, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v0, v1, v3}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     invoke-static {}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getInstance()Lcom/samsung/android/server/wifi/SemWifiInjector;
+ 
+@@ -439,9 +425,9 @@
+ 
+     move-result-object v0
+ 
+-    const/4 v2, 0x3
++    const/4 v1, 0x3
+ 
+-    invoke-virtual {v0, v2}, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->supportThisSoftApFeature(I)Z
++    invoke-virtual {v0, v1}, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->supportThisSoftApFeature(I)Z
+ 
+     move-result v0
+ 
+@@ -453,9 +439,9 @@
+ 
+     move-result-object v0
+ 
+-    const-string v2, "wifi_ap_powersave_mode_checked"
++    const-string v1, "wifi_ap_powersave_mode_checked"
+ 
+-    invoke-static {v0, v2, v4}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    invoke-static {v0, v1, v4}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
+     :cond_7
+     invoke-static {}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getInstance()Lcom/samsung/android/server/wifi/SemWifiInjector;
+@@ -501,7 +487,7 @@
+ 
+     const-string v0, "resetting AutoConnect values"
+ 
+-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v2, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     invoke-static {}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getInstance()Lcom/samsung/android/server/wifi/SemWifiInjector;
+ 
+diff --git a/smali/com/samsung/android/server/wifi/ap/SemWifiApBroadcastReceiver.smali b/smali/com/samsung/android/server/wifi/ap/SemWifiApBroadcastReceiver.smali
+index 8a4a99a..a8d2fce 100644
+--- a/smali/com/samsung/android/server/wifi/ap/SemWifiApBroadcastReceiver.smali
++++ b/smali/com/samsung/android/server/wifi/ap/SemWifiApBroadcastReceiver.smali
+@@ -1,6 +1,6 @@
+ .class public Lcom/samsung/android/server/wifi/ap/SemWifiApBroadcastReceiver;
+ .super Ljava/lang/Object;
+-.source "qb/117170184 edc2fce1d2bd9775bb7ad64df18aa123d04e24945344364539e92b60c27a76b4"
++.source "qb/117602025 658deb521de747b8fd2797aea0fdbf4e39b52120978a35fca88c8fcce2d62fb7"
+ 
+ 
+ # static fields
+@@ -1458,63 +1458,9 @@
+ .end method
+ 
+ .method public final getTrafficPriorityStatus()Ljava/lang/String;
+-    .locals 2
+-
+-    invoke-static {}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getInstance()Lcom/samsung/android/server/wifi/SemWifiInjector;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Lcom/samsung/android/server/wifi/SemWifiInjector;->getSemWifiApTrafficPriority()Lcom/samsung/android/server/wifi/ap/smartprio/SemWifiApTrafficPriority;
+-
+-    move-result-object p0
+-
+-    if-eqz p0, :cond_2
+-
+-    invoke-virtual {p0}, Lcom/samsung/android/server/wifi/ap/smartprio/SemWifiApTrafficPriority;->getmIsPriorityFeatureEnableDuringSession()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_2
+-
+-    invoke-virtual {p0}, Lcom/samsung/android/server/wifi/ap/smartprio/SemWifiApTrafficPriority;->getNRTTrafficEnable()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    invoke-virtual {p0}, Lcom/samsung/android/server/wifi/ap/smartprio/SemWifiApTrafficPriority;->getRTTrafficEnable()Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_0
+-
+-    const-string p0, "tp_rt"
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    const-string p0, "tp_nrt"
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    const-string p0, "tp_on_below_cutoff"
+-
+-    goto :goto_0
+-
+-    :cond_2
+-    const-string p0, "tp_off"
+-
+-    :goto_0
+-    const-string v0, "handleWifiApState: "
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const-string v1, "SemWifiApBroadcastReceiver"
++    .locals 0
+ 
+-    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    const-string p0, "not_support"
+ 
+     return-object p0
+ .end method

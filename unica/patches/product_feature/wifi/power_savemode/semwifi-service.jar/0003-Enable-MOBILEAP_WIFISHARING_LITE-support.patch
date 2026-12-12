@@ -1,0 +1,11 @@
+--- a/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
++++ b/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
+@@ -666,6 +666,8 @@
+     :goto_0
+     sput-boolean v5, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharing:Z
+ 
++    sput-boolean v5, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharingLite:Z
++
+     iget-object v2, p0, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->SoftAp_PowerSave:Ljava/lang/String;
+ 
+     invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
