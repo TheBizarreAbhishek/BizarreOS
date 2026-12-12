@@ -3,6 +3,7 @@ SKIPUNZIP=1
 DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 DECODE_APK "system" "system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk"
+DECODE_APK "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
 DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
 
 python3 - "$APKTOOL_DIR" <<'PY'
@@ -248,6 +249,24 @@ if os.path.exists(suw_pub):
             if st2 != st:
                 open(sf, "w", encoding="utf-8").write(st2)
         print(f"Updated SetupWizard header {sname} -> BizarreOS")
+
+# 5. SamsungSmartSuggestions: fallback to normal filesDir when SecureStorage is unavailable
+moneta_ss = glob.glob(os.path.join(apktool, "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk/smali*/com/samsung/android/moneta/baseutils/securestorage/SecureStorageImpl.smali"))
+for f in moneta_ss:
+    t = open(f).read()
+    t2, n1 = re.subn(
+        r"\.method public final isSupported\$baseutils_release\(\)Z.*?\.end method",
+        ".method public final isSupported$baseutils_release()Z\n    .locals 1\n\n    const/4 v0, 0x0\n\n    return v0\n.end method",
+        t, count=1, flags=re.S
+    )
+    t2, n2 = re.subn(
+        r"\.method public final isEnabled\$baseutils_release\(\)Z.*?\.end method",
+        ".method public final isEnabled$baseutils_release()Z\n    .locals 1\n\n    const/4 v0, 0x0\n\n    return v0\n.end method",
+        t2, count=1, flags=re.S
+    )
+    if n1 or n2:
+        open(f, "w").write(t2)
+        print(f"Patched SamsungSmartSuggestions SecureStorageImpl (isSupported={n1}, isEnabled={n2})")
 PY
 
 # Camera Pro floating_feature overrides (applied after __floating_feature)
