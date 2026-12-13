@@ -14,7 +14,7 @@ new file mode 100644
 index 00000000..a3dc5958
 --- /dev/null
 +++ b/smali_classes6/io/mesalabs/unica/GamesPropsUtils.smali
-@@ -0,0 +1,979 @@
+@@ -0,0 +1,997 @@
 +.class public final Lio/mesalabs/unica/GamesPropsUtils;
 +.super Ljava/lang/Object;
 +.source "GamesPropsUtils.java"
@@ -781,7 +781,7 @@ index 00000000..a3dc5958
 +.end method
 +
 +.method private static blacklist setPropValue(Ljava/lang/String;Ljava/lang/Object;)V
-+    .locals 2
++    .locals 5
 +
 +    const-string v0, "Defining prop "
 +
@@ -820,17 +820,35 @@ index 00000000..a3dc5958
 +
 +    move-result-object v0
 +
-+    const/4 v1, 0x1
++    const-class v1, Lsun/misc/Unsafe;
 +
-+    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++    const-string/jumbo v2, "theUnsafe"
 +
-+    const/4 v1, 0x0
++    invoke-virtual {v1, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 +
-+    invoke-virtual {v0, v1, p1}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
++    move-result-object v1
 +
-+    const/4 p1, 0x0
++    const/4 v2, 0x1
 +
-+    invoke-virtual {v0, p1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Lsun/misc/Unsafe;
++
++    invoke-virtual {v1, v0}, Lsun/misc/Unsafe;->staticFieldBase(Ljava/lang/reflect/Field;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v0}, Lsun/misc/Unsafe;->staticFieldOffset(Ljava/lang/reflect/Field;)J
++
++    move-result-wide v3
++
++    invoke-virtual {v1, v2, v3, v4, p1}, Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V
 +    :try_end_0
 +    .catch Ljava/lang/NoSuchFieldException; {:try_start_0 .. :try_end_0} :catch_0
 +    .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_0
