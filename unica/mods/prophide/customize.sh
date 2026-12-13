@@ -28,11 +28,13 @@ fi
 AVBINFO="$(avbtool info_image --image "$VBIMG")"
 AVBSIZE="$(awk '/Block:/ {sum+=$3} END {print sum}' <<< "$AVBINFO")"
 read -r PK_OFFSET PK_SIZE < <(PUB_KEY_ADDR_EXTRACT "$VBIMG")
+VB_DIGEST="$(dd if="$VBIMG" bs=1 count="$AVBSIZE" 2> /dev/null | sha256sum | cut -d ' ' -f 1)"
+PK_DIGEST="$(dd if="$VBIMG" bs=1 skip="$PK_OFFSET" count="$PK_SIZE" 2> /dev/null | sha256sum | cut -d ' ' -f 1)"
 
 sed -i \
     -e "s|VB_SIZE|$AVBSIZE|g" \
-    -e "s|PK_OFFSET|$PK_OFFSET|g" \
-    -e "s|PK_SIZE|$PK_SIZE|g" \
+    -e "s|VB_DIGEST|$VB_DIGEST|g" \
+    -e "s|PK_DIGEST|$PK_DIGEST|g" \
     "$WORK_DIR/system/system/bin/prophide.sh"
 
 SEPOLICY="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
