@@ -20,3 +20,28 @@ if [ ! -f "$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/io/mesalab
         "smali_classes6/io/mesalabs/unica/PlayIntegrityHooks.smali" "return" \
         'shouldBlockKeyAttestation()Z' 'true'
 fi
+
+# Android 17 ART blocks Field.set() on public static final fields; strip final on spoofed Build fields
+python3 - "$APKTOOL_DIR" <<'PY'
+import glob, os, re, sys
+
+fw_dir = os.path.join(sys.argv[1], "system/framework/framework.jar")
+build_fields = {"BRAND", "MANUFACTURER", "MODEL", "PRODUCT", "DEVICE", "FINGERPRINT", "ID", "TAGS", "TYPE", "BOARD", "HARDWARE", "BOOTLOADER", "DISPLAY"}
+ver_fields = {"SECURITY_PATCH", "DEVICE_INITIAL_SDK_INT", "SEM_FIRST_SDK_INT", "RELEASE", "INCREMENTAL", "CODENAME"}
+
+for fname, fields in [("Build.smali", build_fields), ("Build$VERSION.smali", ver_fields)]:
+    for path in glob.glob(os.path.join(fw_dir, "smali*", "android/os", fname)):
+        txt = open(path).read()
+        out = []
+        changed = 0
+        for line in txt.splitlines(True):
+            if line.startswith(".field public static final "):
+                m = re.match(r"^\.field public static final .*?\b([A-Za-z0-9_]+):", line)
+                if m and m.group(1) in fields:
+                    line = line.replace(".field public static final ", ".field public static ", 1)
+                    changed += 1
+            out.append(line)
+        if changed:
+            open(path, "w").write("".join(out))
+            print(f"Stripped final from {changed} fields in {path}")
+PY
