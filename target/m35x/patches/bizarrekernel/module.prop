@@ -1,0 +1,4 @@
+id=bizarrekernel
+name=BizarreKernel Clean
+author=TheBizarreAbhishek
+description=Replaces stock kernel Image in boot.img with BizarreKernel Clean (5.15.227).
