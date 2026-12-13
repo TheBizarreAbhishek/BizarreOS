@@ -336,7 +336,7 @@
 .end method
 
 .method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-    .locals 2
+    .locals 3
 
     instance-of p1, p2, Ljava/lang/Integer;
 
