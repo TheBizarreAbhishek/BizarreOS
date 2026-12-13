@@ -279,3 +279,6 @@ SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR" "FALSE"
 # Smooth 120Hz scroll/animation pacing (avoid 250ms mid-scroll drop to 60Hz)
 SET_PROP "vendor" "ro.surface_flinger.set_idle_timer_ms" "1000"
 SET_PROP "vendor" "ro.surface_flinger.set_touch_timer_ms" "1000"
+
+# Disable SBWC in C2 decoder (fixes Gallery TextureView preview lag & SbwcDecompService decode failures)
+SET_PROP "vendor" "debug.c2.sbwc.enable" "false"
