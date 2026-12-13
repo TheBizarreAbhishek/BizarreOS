@@ -6,8 +6,6 @@
 # instance fields
 .field public mCustomPreference:Landroidx/preference/SecPreference;
 
-.field public mSourcePreference:Landroidx/preference/SecDropDownPreference;
-
 .field public mTogglePreference:Landroidx/preference/SecSwitchPreference;
 
 .field public mUpdatePreference:Landroidx/preference/SecPreference;
@@ -38,16 +36,6 @@
     check-cast v0, Landroidx/preference/SecSwitchPreference;
 
     iput-object v0, p0, Lio/mesalabs/unica/settings/pif/PIFPreferenceController;->mTogglePreference:Landroidx/preference/SecSwitchPreference;
-
-    const-string v0, "unica_pif_source"
-
-    invoke-virtual {p1, v0}, Landroidx/preference/PreferenceGroup;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
-
-    move-result-object v0
-
-    check-cast v0, Landroidx/preference/SecDropDownPreference;
-
-    iput-object v0, p0, Lio/mesalabs/unica/settings/pif/PIFPreferenceController;->mSourcePreference:Landroidx/preference/SecDropDownPreference;
 
     const-string v0, "unica_pif_update"
 
@@ -284,13 +272,6 @@
     invoke-virtual {v0, p1}, Landroidx/preference/Preference;->setVisible(Z)V
 
     :cond_2
-    iget-object v0, p0, Lio/mesalabs/unica/settings/pif/PIFPreferenceController;->mSourcePreference:Landroidx/preference/SecDropDownPreference;
-
-    if-eqz v0, :cond_3
-
-    invoke-virtual {v0, p1}, Landroidx/preference/Preference;->setVisible(Z)V
-
-    :cond_3
     const/4 p0, 0x1
 
     return p0

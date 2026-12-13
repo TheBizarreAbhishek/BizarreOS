@@ -430,7 +430,303 @@
     return p0
 .end method
 
-.method private static fetchAutoPifJson()Lorg/json/JSONObject;
+.method private static getDeviceNames()[Ljava/lang/String;
+    .locals 3
+
+    const/16 v0, 0x17
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, "Random"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, "Pixel 7"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x2
+
+    const-string v2, "Pixel 7 Pro"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x3
+
+    const-string v2, "Pixel 7a"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x4
+
+    const-string v2, "Pixel Fold"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x5
+
+    const-string v2, "Pixel Tablet"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x6
+
+    const-string v2, "Pixel 8"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x7
+
+    const-string v2, "Pixel 8 Pro"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x8
+
+    const-string v2, "Pixel 8a"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x9
+
+    const-string v2, "Pixel 9"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xa
+
+    const-string v2, "Pixel 9 Pro"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xb
+
+    const-string v2, "Pixel 9 Pro XL"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xc
+
+    const-string v2, "Pixel 9 Pro Fold"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xd
+
+    const-string v2, "Pixel 9a"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xe
+
+    const-string v2, "Pixel 10"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xf
+
+    const-string v2, "Pixel 10 Pro"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x10
+
+    const-string v2, "Pixel 10 Pro XL"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x11
+
+    const-string v2, "Pixel 10 Pro Fold"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x12
+
+    const-string v2, "Pixel 10a"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x13
+
+    const-string v2, "Pixel 11"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x14
+
+    const-string v2, "Pixel 11 Pro"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15
+
+    const-string v2, "Pixel 11 Pro XL"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16
+
+    const-string v2, "Pixel 11 Pro Fold"
+
+    aput-object v2, v0, v1
+
+    return-object v0
+.end method
+
+.method private static getDeviceCodenames()[Ljava/lang/String;
+    .locals 3
+
+    const/16 v0, 0x17
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, ""
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, "panther"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x2
+
+    const-string v2, "cheetah"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x3
+
+    const-string v2, "lynx"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x4
+
+    const-string v2, "felix"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x5
+
+    const-string v2, "tangorpro"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x6
+
+    const-string v2, "shiba"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x7
+
+    const-string v2, "husky"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x8
+
+    const-string v2, "akita"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x9
+
+    const-string v2, "tokay"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xa
+
+    const-string v2, "caiman"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xb
+
+    const-string v2, "komodo"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xc
+
+    const-string v2, "comet"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xd
+
+    const-string v2, "tegu"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xe
+
+    const-string v2, "frankel"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xf
+
+    const-string v2, "blazer"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x10
+
+    const-string v2, "mustang"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x11
+
+    const-string v2, "rango"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x12
+
+    const-string v2, "stallion"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x13
+
+    const-string v2, "cubs"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x14
+
+    const-string v2, "grizzly"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15
+
+    const-string v2, "kodiak"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16
+
+    const-string v2, "yogi"
+
+    aput-object v2, v0, v1
+
+    return-object v0
+.end method
+
+.method private static fetchAutoPifJson(I)Lorg/json/JSONObject;
     .locals 12
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -439,235 +735,48 @@
         }
     .end annotation
 
-    const-string v0, "https://developer.android.com/about/versions"
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lio/mesalabs/unica/settings/pif/PIFUtils;->httpGet(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {}, Lio/mesalabs/unica/settings/pif/PIFUtils;->getDeviceCodenames()[Ljava/lang/String;
 
     move-result-object v0
 
-    const-string v2, "href=\"(/about/versions/\\d+)\""
+    invoke-static {}, Lio/mesalabs/unica/settings/pif/PIFUtils;->getDeviceNames()[Ljava/lang/String;
 
-    invoke-static {v2}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    move-result-object v1
 
-    move-result-object v2
+    if-lez p0, :cond_0
 
-    invoke-virtual {v2, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+    array-length v2, v0
 
-    move-result-object v0
-
-    const-string v2, "/about/versions/16"
-
-    const/4 v3, -0x1
+    if-lt p0, v2, :cond_1
 
     :cond_0
-    :goto_0
-    invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
+    new-instance p0, Ljava/util/Random;
 
-    move-result v4
+    invoke-direct {p0}, Ljava/util/Random;-><init>()V
+
+    array-length v2, v0
+
+    const/4 v3, 0x1
+
+    sub-int/2addr v2, v3
+
+    invoke-virtual {p0, v2}, Ljava/util/Random;->nextInt(I)I
+
+    move-result p0
+
+    add-int/2addr p0, v3
+
+    :cond_1
+    aget-object v0, v0, p0
+
+    aget-object v4, v1, p0
 
     const/4 v5, 0x1
 
-    if-eqz v4, :cond_1
-
-    invoke-virtual {v0, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v4
-
-    const/16 v6, 0x2f
-
-    :try_start_0
-    invoke-virtual {v4, v6}, Ljava/lang/String;->lastIndexOf(I)I
-
-    move-result v6
-
-    add-int/2addr v6, v5
-
-    invoke-virtual {v4, v6}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-static {v5}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v5
-    :try_end_0
-    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
-
-    if-le v5, v3, :cond_0
-
-    move v3, v5
-
-    move-object v2, v4
-
-    goto :goto_0
-
-    :catch_0
-    goto :goto_0
-
-    :cond_1
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v3, "https://developer.android.com"
-
-    invoke-direct {v0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0, v1}, Lio/mesalabs/unica/settings/pif/PIFUtils;->httpGet(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v4
-
-    const-string v6, "href=\"([^\"]*download-ota[^\"]*)\""
-
-    invoke-static {v6}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v6
-
-    invoke-virtual {v6, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v4
-
-    new-instance v6, Ljava/lang/StringBuilder;
-
-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string v0, "/download-ota"
-
-    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v4}, Ljava/util/regex/Matcher;->find()Z
-
-    move-result v6
-
-    if-eqz v6, :cond_3
-
-    invoke-virtual {v4, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v4, "http"
-
-    invoke-virtual {v0, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_3
-
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    :cond_3
-    invoke-static {v0, v1}, Lio/mesalabs/unica/settings/pif/PIFUtils;->httpGet(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v3, "<tr id=\"([^\"]+)\">\\s*<td[^>]*>([^<]+)</td>"
-
-    invoke-static {v3}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v0
-
-    new-instance v3, Ljava/util/ArrayList;
-
-    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
-
-    :goto_1
-    invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
-
-    move-result v4
+    const/4 v1, 0x0
 
     const/4 v6, 0x2
 
-    if-eqz v4, :cond_4
-
-    new-array v4, v6, [Ljava/lang/String;
-
-    invoke-virtual {v0, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v7
-
-    const/4 v8, 0x0
-
-    aput-object v7, v4, v8
-
-    invoke-virtual {v0, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v6
-
-    aput-object v6, v4, v5
-
-    invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-
-    goto :goto_1
-
-    :cond_4
-    const-string v0, "bluejay"
-
-    const-string v4, "Pixel 6a"
-
-    invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
-
-    move-result v7
-
-    if-nez v7, :cond_5
-
-    new-instance v0, Ljava/util/Random;
-
-    invoke-direct {v0}, Ljava/util/Random;-><init>()V
-
-    invoke-interface {v3}, Ljava/util/List;->size()I
-
-    move-result v4
-
-    invoke-virtual {v0, v4}, Ljava/util/Random;->nextInt(I)I
-
-    move-result v0
-
-    invoke-interface {v3, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, [Ljava/lang/String;
-
-    const/4 v3, 0x0
-
-    aget-object v3, v0, v3
-
-    aget-object v4, v0, v5
-
-    move-object v0, v3
-
-    :cond_5
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -734,7 +843,7 @@
 
     invoke-direct {v8, v7}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    const-string v7, "builds"
+    const-string v7, "flashstationBuild"
 
     invoke-virtual {v8, v7}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
@@ -777,6 +886,21 @@
     goto :goto_2
 
     :cond_7
+    if-nez v9, :cond_7a
+
+    invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
+
+    move-result v8
+
+    if-lez v8, :cond_7a
+
+    sub-int/2addr v8, v5
+
+    invoke-virtual {v7, v8}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    :cond_7a
     :goto_3
     if-eqz v9, :cond_9
 
@@ -1181,23 +1305,13 @@
     return-void
 .end method
 
-.method static synthetic lambda$updatePIF$2(Landroid/os/Handler;Landroid/content/Context;Landroidx/preference/Preference;)V
-    .locals 3
+.method static synthetic lambda$updatePIF$2(Landroid/os/Handler;Landroid/content/Context;Landroidx/preference/Preference;ZI)V
+    .locals 2
 
     :try_start_0
-    const-string v0, "persist.sys.unica.pif_source"
+    if-eqz p3, :cond_github
 
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-ne v0, v1, :cond_github
-
-    invoke-static {}, Lio/mesalabs/unica/settings/pif/PIFUtils;->fetchAutoPifJson()Lorg/json/JSONObject;
+    invoke-static {p4}, Lio/mesalabs/unica/settings/pif/PIFUtils;->fetchAutoPifJson(I)Lorg/json/JSONObject;
 
     move-result-object v0
 
@@ -1696,8 +1810,8 @@
     return-void
 .end method
 
-.method public static updatePIF(Landroid/content/Context;Landroidx/preference/Preference;)V
-    .locals 2
+.method public static startFetch(Landroid/content/Context;Landroidx/preference/Preference;ZI)V
+    .locals 7
 
     const/4 v0, 0x0
 
@@ -1705,13 +1819,102 @@
 
     invoke-static {}, Lcom/android/settingslib/utils/ThreadUtils;->getUiThreadHandler()Landroid/os/Handler;
 
-    move-result-object v0
+    move-result-object v2
 
-    new-instance v1, Lio/mesalabs/unica/settings/pif/PIFUtils$$ExternalSyntheticLambda2;
+    new-instance v0, Lio/mesalabs/unica/settings/pif/PIFUtils$$ExternalSyntheticLambda2;
 
-    invoke-direct {v1, v0, p0, p1}, Lio/mesalabs/unica/settings/pif/PIFUtils$$ExternalSyntheticLambda2;-><init>(Landroid/os/Handler;Landroid/content/Context;Landroidx/preference/Preference;)V
+    move-object v1, v0
 
-    invoke-static {v1}, Lcom/android/settingslib/utils/ThreadUtils;->postOnBackgroundThread(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+    move-object v3, p0
 
+    move-object v4, p1
+
+    move v5, p2
+
+    move v6, p3
+
+    invoke-direct/range {v1 .. v6}, Lio/mesalabs/unica/settings/pif/PIFUtils$$ExternalSyntheticLambda2;-><init>(Landroid/os/Handler;Landroid/content/Context;Landroidx/preference/Preference;ZI)V
+
+    invoke-static {v0}, Lcom/android/settingslib/utils/ThreadUtils;->postOnBackgroundThread(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+
+    return-void
+.end method
+
+.method public static updatePIF(Landroid/content/Context;Landroidx/preference/Preference;)V
+    .locals 4
+
+    const/4 v0, 0x1
+
+    new-array v0, v0, [I
+
+    const/4 v1, 0x0
+
+    aput v1, v0, v1
+
+    new-instance v2, Lio/mesalabs/unica/settings/pif/PIFUtils$1;
+
+    invoke-direct {v2, v0, p0, p1}, Lio/mesalabs/unica/settings/pif/PIFUtils$1;-><init>([ILandroid/content/Context;Landroidx/preference/Preference;)V
+
+    new-instance p1, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {p1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string p0, "Select Device"
+
+    invoke-virtual {p1, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    invoke-static {}, Lio/mesalabs/unica/settings/pif/PIFUtils;->getDeviceNames()[Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1, v1, v2}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string p1, "Cancel"
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, p1, v0}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string p1, "AutoPIF"
+
+    invoke-virtual {p0, p1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    const-string p1, "GitHub"
+
+    invoke-virtual {p0, p1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_ret
+
+    new-instance p1, Landroid/graphics/drawable/ColorDrawable;
+
+    const v0, 0x26808080
+
+    invoke-direct {p1, v0}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {p0, p1}, Landroid/widget/ListView;->setDivider(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 p1, 0x1
+
+    invoke-virtual {p0, p1}, Landroid/widget/ListView;->setDividerHeight(I)V
+
+    :cond_ret
     return-void
 .end method
