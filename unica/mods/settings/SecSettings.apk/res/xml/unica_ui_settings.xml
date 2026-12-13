@@ -10,5 +10,5 @@
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreference android:title="@string/unica_boot_sound_title" android:key="unica_boot_sound" settings:controller="io.mesalabs.unica.settings.ui.BootSoundPreferenceController" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <androidx.preference.SeekBarPreference android:title="@string/unica_display_saturation_title" android:key="unica_display_saturation" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.ui.DisplaySaturationPreferenceController" />
+    <com.samsung.android.settings.accessibility.base.widget.A11ySeekBarPreference android:layout="@layout/preference_accessibility_seek_bar_layout" android:title="@string/unica_display_saturation_title" android:key="unica_display_saturation" android:summary="@string/summary_placeholder" settings:centerBasedBar="true" settings:leftLabel="0.00x" settings:mode="5" settings:rightLabel="2.00x" settings:seamless="true" settings:controller="io.mesalabs.unica.settings.ui.DisplaySaturationPreferenceController" />
 </PreferenceScreen>

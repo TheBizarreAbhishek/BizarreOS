@@ -91,7 +91,7 @@
 
     move-result v0
 
-    const/16 v1, 0x32
+    const/4 v1, 0x0
 
     if-ge v0, v1, :cond_0
 
@@ -185,7 +185,7 @@
 
     if-eqz p1, :cond_0
 
-    const/16 v0, 0x32
+    const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroidx/preference/SeekBarPreference;->setMin(I)V
 
@@ -348,7 +348,7 @@
 
     move-result p1
 
-    const/16 p2, 0x32
+    const/4 p2, 0x0
 
     if-ge p1, p2, :cond_0
 

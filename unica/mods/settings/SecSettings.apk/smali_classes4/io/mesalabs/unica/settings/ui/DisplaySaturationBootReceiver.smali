@@ -44,7 +44,7 @@
 
     if-lez p1, :cond_2
 
-    const/high16 p1, 0x3f000000    # 0.5f
+    const/4 p1, 0x0
 
     cmpg-float p2, p0, p1
 
