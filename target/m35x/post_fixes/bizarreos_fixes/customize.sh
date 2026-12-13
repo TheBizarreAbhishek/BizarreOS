@@ -281,4 +281,4 @@ SET_PROP "vendor" "ro.surface_flinger.set_idle_timer_ms" "1000"
 SET_PROP "vendor" "ro.surface_flinger.set_touch_timer_ms" "1000"
 
 # Disable SBWC in C2 decoder (fixes Gallery TextureView preview lag & SbwcDecompService decode failures)
-SET_PROP "vendor" "debug.c2.sbwc.enable" "false"
+SET_PROP "vendor" "vendor.debug.c2.sbwc.enable" "false"
