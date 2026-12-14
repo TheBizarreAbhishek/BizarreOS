@@ -148,15 +148,15 @@ if $BUILD_ROM; then
         "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/target/$TARGET_CODENAME/patches" || exit 1
         LOG_STEP_OUT
     fi
-    if [ -d "$SRC_DIR/unica/patches" ]; then
+    if [ -d "$SRC_DIR/bizarreos/patches" ]; then
         LOG_STEP_IN true "Applying ROM patches"
-        "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/unica/patches" || exit 1
+        "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/bizarreos/patches" || exit 1
         LOG_STEP_OUT
     fi
 
-    if [ -d "$SRC_DIR/unica/mods" ]; then
+    if [ -d "$SRC_DIR/bizarreos/mods" ]; then
         LOG_STEP_IN true "Applying ROM mods"
-        "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/unica/mods" || exit 1
+        "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/bizarreos/mods" || exit 1
         LOG_STEP_OUT
     fi
     if [ -d "$SRC_DIR/target/$TARGET_CODENAME/post_fixes" ]; then
@@ -172,8 +172,8 @@ fi
 
 if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
     ZIP_FILE_NAME="${TARGET_CODENAME}_"
-    if [ "$(GET_PROP "system" "ro.unica.version")" ]; then
-        ZIP_FILE_NAME+="$(GET_PROP "system" "ro.unica.version")"
+    if [ "$(GET_PROP "system" "ro.bizarreos.version")" ]; then
+        ZIP_FILE_NAME+="$(GET_PROP "system" "ro.bizarreos.version")"
     else
         ZIP_FILE_NAME+="$ROM_VERSION"
     fi

@@ -1,4 +1,4 @@
 id=kernel
-name=UN1CA Kernel
+name=BizarreOS Kernel
 author=salvogiangri
-description=UN1CA kernel as default ROM kernel.
+description=BizarreOS kernel as default ROM kernel.

@@ -66,7 +66,7 @@ EVAL "mkdir -p \"$TMP_DIR\""
 LOG_STEP_IN "- Downloading kernel artifacts"
 for f in "Image-$TARGET_CODENAME" "dtb-$TARGET_CODENAME" "dtbo-$TARGET_CODENAME.img" "modules-$TARGET_CODENAME.tar.gz"; do
     LOG "- Downloading $f"
-    DOWNLOAD_FILE "https://github.com/UN1CA/kernel_samsung_sm7325/releases/latest/download/$f" "$TMP_DIR/$f"
+    DOWNLOAD_FILE "https://github.com/BizarreOS/kernel_samsung_sm7325/releases/latest/download/$f" "$TMP_DIR/$f"
 done
 LOG_STEP_OUT
 

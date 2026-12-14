@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/bizarreos_extra_settings_title" settings:hierarchicalParentFragment="io.thebizarreabhishek.bizarreos.settings.BizarreOSSettingsFragment" settings:topLevelPreferenceKey="bizarreos_extra_settings"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecSwitchPreference android:title="@string/bizarreos_allow_downgrade_title" android:key="bizarreos_allow_downgrade" settings:controller="io.thebizarreabhishek.bizarreos.settings.pm.AppDowngradePreferenceController" />
+    <SecSwitchPreference android:title="@string/bizarreos_allow_sdkbypass_title" android:key="bizarreos_allow_sdkbypass" settings:controller="io.thebizarreabhishek.bizarreos.settings.pm.AppTargetSDKBypassPreferenceController" />
+    <SecSwitchPreference android:title="@string/bizarreos_asks_title" android:key="bizarreos_asks" settings:controller="io.thebizarreabhishek.bizarreos.settings.pm.ASKSPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/bizarreos_secure_ss_title" android:key="bizarreos_secure_ss" settings:controller="io.thebizarreabhishek.bizarreos.settings.wm.SecureScreenshotPreferenceController" />
+    <SecSwitchPreference android:title="@string/bizarreos_ss_detection_title" android:key="bizarreos_ss_detection" settings:controller="io.thebizarreabhishek.bizarreos.settings.wm.CaptureDetectionPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/bizarreos_gphotos_title" android:key="bizarreos_gphotos" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.GooglePhotosPreferenceController" />
+    <SecSwitchPreference android:title="@string/bizarreos_games_spoof_title" android:key="bizarreos_games_spoof" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.GamesPropsPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/bizarreos_chop_torch_title" android:summary="@string/bizarreos_chop_torch_summary" android:key="bizarreos_chop_torch" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.ChopTorchPreferenceController" />
+    <com.samsung.android.settings.accessibility.base.widget.A11ySeekBarPreference android:layout="@layout/preference_accessibility_seek_bar_layout" android:title="@string/bizarreos_chop_torch_sensitivity_title" android:key="bizarreos_chop_torch_sensitivity" android:dependency="bizarreos_chop_torch" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.ChopTorchSensitivityPreferenceController" settings:leftLabelName="Low" settings:rightLabelName="High" settings:seekBarMode="levelbar" settings:seamless="true" settings:updatesContinuously="true" />
+</PreferenceScreen>

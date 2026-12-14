@@ -1,0 +1,55 @@
+/application>/i
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/bizarreos_settings_title" android:name="com.android.settings.Settings$BizarreOSSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS" android:value="io.thebizarreabhishek.bizarreos.settings.BizarreOSSettingsFragment"/>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_bizarreos_top_settings"/>
+        </activity>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/bizarreos_extra_settings_title" android:name="com.android.settings.Settings$BizarreOSExtraSettingsActivity" android:parentActivityName="com.android.settings.Settings$BizarreOSSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS" android:value="io.thebizarreabhishek.bizarreos.settings.extra.ExtraSettingsFragment"/>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_bizarreos_top_settings"/>
+        </activity>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/bizarreos_hma_title" android:name="com.android.settings.Settings$BizarreOSHMASettingsActivity" android:parentActivityName="com.android.settings.Settings$BizarreOSSpoofSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS" android:value="io.thebizarreabhishek.bizarreos.settings.hma.HideMyApplistFragment"/>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_bizarreos_top_settings"/>
+        </activity>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/bizarreos_hide_dev_title" android:name="com.android.settings.Settings$BizarreOSHideDevSettingsActivity" android:parentActivityName="com.android.settings.Settings$BizarreOSSpoofSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS" android:value="io.thebizarreabhishek.bizarreos.settings.spoof.HideDeveloperStatusFragment"/>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_bizarreos_top_settings"/>
+        </activity>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/bizarreos_spoof_settings_title" android:name="com.android.settings.Settings$BizarreOSSpoofSettingsActivity" android:parentActivityName="com.android.settings.Settings$BizarreOSSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS" android:value="io.thebizarreabhishek.bizarreos.settings.spoof.SpoofSettingsFragment"/>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_bizarreos_top_settings"/>
+        </activity>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/bizarreos_ui_settings_title" android:name="com.android.settings.Settings$BizarreOSUISettingsActivity" android:parentActivityName="com.android.settings.Settings$BizarreOSSettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS" android:value="io.thebizarreabhishek.bizarreos.settings.ui.UISettingsFragment"/>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="@string/menu_key_bizarreos_top_settings"/>
+        </activity>
+        <receiver android:directBootAware="true" android:exported="true" android:name="io.thebizarreabhishek.bizarreos.settings.ui.DisplaySaturationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
