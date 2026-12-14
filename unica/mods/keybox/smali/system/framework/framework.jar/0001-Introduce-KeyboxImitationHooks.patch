@@ -546,7 +546,7 @@ new file mode 100644
 index 00000000..a705d18c
 --- /dev/null
 +++ b/smali_classes6/io/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider.smali
-@@ -0,0 +1,800 @@
+@@ -0,0 +1,791 @@
 +.class Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;
 +.super Ljava/lang/Object;
 +.source "KeyProviderManager.java"
@@ -595,17 +595,6 @@ index 00000000..a705d18c
 +
 +    move-result-object v0
 +
-+    if-nez v0, :cond_0
-+
-+    const-string p0, "KeyProviderManager"
-+
-+    const-string v0, "Failed to get application context"
-+
-+    invoke-static {p0, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
-+
-+    return-void
-+
-+    :cond_0
 +    invoke-direct {p0, v0}, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;->loadFromXmlSetting(Landroid/content/Context;)V
 +
 +    return-void
@@ -793,6 +782,8 @@ index 00000000..a705d18c
 +    const-string v0, "KeyProviderManager"
 +
 +    :try_start_0
++    if-eqz p1, :cond_prop
++
 +    :try_start_sec
 +    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
