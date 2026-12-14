@@ -2265,7 +2265,7 @@ new file mode 100644
 index 00000000..23b13b4b
 --- /dev/null
 +++ b/smali_classes6/io/thebizarreabhishek/bizarreos/KeyboxChainGenerator.smali
-@@ -0,0 +1,1604 @@
+@@ -0,0 +1,1596 @@
 +.class final Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator;
 +.super Ljava/lang/Object;
 +.source "KeyboxChainGenerator.java"
@@ -3684,15 +3684,7 @@ index 00000000..23b13b4b
 +    move-result-object v1
 +
 +    :goto_9
-+    invoke-interface {v1}, Ljava/security/PrivateKey;->getAlgorithm()Ljava/lang/String;
-+
-+    move-result-object v2
-+
-+    const-string v8, "EC"
-+
-+    invoke-virtual {v8, v2}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-+
-+    move-result v2
++    instance-of v2, v1, Ljava/security/interfaces/ECKey;
 +
 +    if-eqz v2, :cond_sign_rsa
 +
