@@ -6,12 +6,12 @@
   <a href="https://github.com/TheBizarreAbhishek/BizarreOS/commits/android-17"><img loading="lazy" src="https://img.shields.io/github/last-commit/TheBizarreAbhishek/BizarreOS/android-17?style=for-the-badge"/></a>
   <a href="https://github.com/TheBizarreAbhishek/BizarreOS/stargazers"><img loading="lazy" src="https://img.shields.io/github/stars/TheBizarreAbhishek/BizarreOS?style=for-the-badge"/></a>
 </p>
-<p align="center">BizarreOS is a custom One UI 9 (Android 17) firmware for Samsung Galaxy M35 5G (<code>m35x</code>), built upon the <a href="https://github.com/salvogiangri/BizarreOS">BizarreOS</a> build system.</p>
+<p align="center">BizarreOS is a custom One UI 9 (Android 17) firmware for Samsung Galaxy M35 5G (<code>m35x</code>), built upon the <a href="https://github.com/salvogiangri/UN1CA">UN1CA</a> build system.</p>
 
 # What is BizarreOS?
 BizarreOS is a custom firmware for Samsung Galaxy devices (currently targeting **Galaxy M35 5G / `SM-M356B`**, with more devices planned), designed to deliver a smooth, debloated, and feature-rich **One UI 9 (Android 17)** experience based on Galaxy S24 (`SM-S921B`) firmware.
 
-It builds on top of the [BizarreOS](https://github.com/salvogiangri/BizarreOS) build system and adds device-specific One UI 9 fixes, **M35x-Camera-Pro** enhancements, and **BizarreKernel Clean**.
+It builds on top of the [UN1CA](https://github.com/salvogiangri/UN1CA) build system and adds device-specific One UI 9 fixes, **M35x-Camera-Pro** enhancements, and **BizarreKernel Clean**.
 
 # Features
 ### Core features:
@@ -73,8 +73,9 @@ This project is licensed under the terms of the [GNU General Public License v3.0
 - [platform_build](https://android.googlesource.com/platform/build/) (ext4_utils, f2fs_utils, signapk), licensed under the [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
 
 # Credits
-Huge thanks to the original **BizarreOS** creator and contributors whose work makes BizarreOS possible:
-- **[salvogiangri](https://github.com/salvogiangri)** — Creator & lead developer of **[BizarreOS](https://github.com/salvogiangri/BizarreOS)**, the core build system, mods, and One UI patches
+Huge thanks to the original **UN1CA** creator and contributors whose work makes BizarreOS possible:
+- **[TheBizarreAbhishek](https://github.com/TheBizarreAbhishek)** — Creator & lead developer of **BizarreOS**
+- **[salvogiangri](https://github.com/salvogiangri)** — Creator & lead developer of **[UN1CA](https://github.com/salvogiangri/UN1CA)**, the core build system, mods, and One UI patches
 - **[ShaDisNX255](https://github.com/ShaDisNX255)** for his help, time and for his [NcX ROM](https://github.com/ShaDisNX255/NcX_Stock)
 - **[DavidArsene](https://github.com/DavidArsene)** for his help and time
 - **[paulowesll](https://github.com/paulowesll)** for his help and support
