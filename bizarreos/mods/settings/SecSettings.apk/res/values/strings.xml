@@ -54,6 +54,8 @@
     <string name="bizarreos_rom_version_title">ROM version</string>
     <string name="bizarreos_secure_ss_title">Allow secure screenshot</string>
     <string name="bizarreos_settings_title">BizarreOS Settings</string>
+    <string name="bizarreos_sig_bypass_summary">Allow mismatched APK signatures for selected apps</string>
+    <string name="bizarreos_sig_bypass_title">Signature verification bypass</string>
     <string name="bizarreos_ss_detection_title">Disable screen capture detection</string>
     <string name="bizarreos_spoof_settings_title">Spoof settings</string>
     <string name="bizarreos_ui_settings_title">UI settings</string>

@@ -3,6 +3,7 @@
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
     <SecSwitchPreference android:title="@string/bizarreos_allow_downgrade_title" android:key="bizarreos_allow_downgrade" settings:controller="io.thebizarreabhishek.bizarreos.settings.pm.AppDowngradePreferenceController" />
     <SecSwitchPreference android:title="@string/bizarreos_allow_sdkbypass_title" android:key="bizarreos_allow_sdkbypass" settings:controller="io.thebizarreabhishek.bizarreos.settings.pm.AppTargetSDKBypassPreferenceController" />
+    <SecSwitchPreferenceScreen android:title="@string/bizarreos_sig_bypass_title" android:summary="@string/bizarreos_sig_bypass_summary" android:key="bizarreos_sig_bypass" android:fragment="io.thebizarreabhishek.bizarreos.settings.extra.SignatureBypassFragment" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.SignatureBypassPreferenceController" />
     <SecSwitchPreference android:title="@string/bizarreos_asks_title" android:key="bizarreos_asks" settings:controller="io.thebizarreabhishek.bizarreos.settings.pm.ASKSPreferenceController" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreference android:title="@string/bizarreos_secure_ss_title" android:key="bizarreos_secure_ss" settings:controller="io.thebizarreabhishek.bizarreos.settings.wm.SecureScreenshotPreferenceController" />
