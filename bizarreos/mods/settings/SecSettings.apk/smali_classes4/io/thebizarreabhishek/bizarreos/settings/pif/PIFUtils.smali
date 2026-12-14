@@ -1306,7 +1306,7 @@
 .end method
 
 .method static synthetic lambda$updatePIF$2(Landroid/os/Handler;Landroid/content/Context;Landroidx/preference/Preference;ZI)V
-    .locals 2
+    .locals 4
 
     :try_start_0
     if-eqz p3, :cond_github
@@ -1318,9 +1318,61 @@
     goto :goto_done
 
     :cond_github
-    const-string v0, "https://raw.githubusercontent.com/TheBizarreAbhishek/BizarreOS/refs/heads/android-17/pif/pif.json"
-
     const/4 v1, 0x0
+
+    if-lez p4, :cond_github_default
+
+    invoke-static {}, Lio/thebizarreabhishek/bizarreos/settings/pif/PIFUtils;->getDeviceCodenames()[Ljava/lang/String;
+
+    move-result-object v2
+
+    array-length v3, v2
+
+    if-ge p4, v3, :cond_github_default
+
+    aget-object v2, v2, p4
+
+    if-eqz v2, :cond_github_default
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-nez v3, :cond_github_default
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v3, "https://raw.githubusercontent.com/TheBizarreAbhishek/BizarreOS/refs/heads/android-17/pif/"
+
+    invoke-direct {v0, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v3, ".json"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    :try_start_1
+    invoke-static {v0, v1}, Lio/thebizarreabhishek/bizarreos/settings/pif/PIFUtils;->httpGet(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v0, Lorg/json/JSONObject;
+
+    invoke-direct {v0, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    :try_end_1
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_1
+    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_1
+
+    goto :goto_done
+
+    :catch_1
+    :cond_github_default
+    const-string v0, "https://raw.githubusercontent.com/TheBizarreAbhishek/BizarreOS/refs/heads/android-17/pif/pif.json"
 
     invoke-static {v0, v1}, Lio/thebizarreabhishek/bizarreos/settings/pif/PIFUtils;->httpGet(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

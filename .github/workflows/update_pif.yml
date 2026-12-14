@@ -25,10 +25,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet pif/pif.json; then
-            git add pif/pif.json
-            git commit -m "pif: update fingerprint ($(date -u +%Y%m%d))"
+          if [ -n "$(git status --porcelain pif/)" ]; then
+            git add pif/
+            git commit -m "pif: update fingerprints ($(date -u +%Y%m%d))"
             git push
           else
-            echo "pif/pif.json is already up to date"
+            echo "pif/ is already up to date"
           fi
