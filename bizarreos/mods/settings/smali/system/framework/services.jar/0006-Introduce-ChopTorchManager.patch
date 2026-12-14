@@ -6,12 +6,12 @@ diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/ser
  
      invoke-virtual {v2, v0}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
  
-     :try_start_212e
+     :try_start_91
      invoke-virtual {v7}, Lcom/android/server/wm/WindowManagerService;->systemReady()V
 +
 +    invoke-static {}, Lio/thebizarreabhishek/bizarreos/ChopTorchManager;->init()V
-     :try_end_2131
-     .catchall {:try_start_212e .. :try_end_2131} :catchall_2133
+     :try_end_91
+     .catchall {:try_start_91 .. :try_end_91} :catchall_65
 diff --git a/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager$1.smali b/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager$1.smali
 new file mode 100644
 --- /dev/null
