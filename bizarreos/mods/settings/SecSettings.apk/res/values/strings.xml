@@ -63,4 +63,6 @@
     <string name="bizarreos_chop_torch_sensitivity_title">Chop-chop sensitivity</string>
     <string name="bizarreos_chop_torch_summary">Shake twice in a chopping motion to toggle flashlight</string>
     <string name="bizarreos_chop_torch_title">Chop-chop flashlight</string>
+    <string name="bizarreos_chop_torch_vib_intensity_title">Vibration intensity</string>
+    <string name="bizarreos_chop_torch_vibrate_title">Vibrate on toggle</string>
 </resources>
