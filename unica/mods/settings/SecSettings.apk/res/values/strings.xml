@@ -60,4 +60,7 @@
     <string name="unica_updates_title">BizarreOS Updates</string>
     <string name="unica_vulkan_summary">This is unstable and might cause issues!</string>
     <string name="unica_vulkan_title">Enable Vulkan renderer</string>
+    <string name="unica_chop_torch_sensitivity_title">Chop-chop sensitivity</string>
+    <string name="unica_chop_torch_summary">Shake twice in a chopping motion to toggle flashlight</string>
+    <string name="unica_chop_torch_title">Chop-chop flashlight</string>
 </resources>
