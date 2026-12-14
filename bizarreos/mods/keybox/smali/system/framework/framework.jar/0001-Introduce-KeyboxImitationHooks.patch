@@ -9811,7 +9811,7 @@ new file mode 100644
 index 00000000..c6bc67e8
 --- /dev/null
 +++ b/smali_classes6/io/thebizarreabhishek/bizarreos/KeyboxUtils.smali
-@@ -0,0 +1,2459 @@
+@@ -0,0 +1,2436 @@
 +.class final Lio/thebizarreabhishek/bizarreos/KeyboxUtils;
 +.super Ljava/lang/Object;
 +.source "KeyboxUtils.java"
@@ -11352,41 +11352,18 @@ index 00000000..c6bc67e8
 +
 +    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 +
-+    packed-switch v0, :pswitch_data_0
++    add-int/lit8 v0, v0, -0x14
 +
++    if-lez v0, :cond_0
++
++    mul-int/lit16 v0, v0, 0x2710
++
++    return v0
++
++    :cond_0
 +    const/4 v0, 0x0
 +
 +    return v0
-+
-+    :pswitch_0
-+    const v0, 0x27100
-+
-+    return v0
-+
-+    :pswitch_1
-+    const v0, 0x249f0
-+
-+    return v0
-+
-+    :pswitch_2
-+    const v0, 0x222e0
-+
-+    return v0
-+
-+    :pswitch_3
-+    const v0, 0x1fbd0
-+
-+    return v0
-+
-+    nop
-+
-+    :pswitch_data_0
-+    .packed-switch 0x21
-+        :pswitch_3
-+        :pswitch_2
-+        :pswitch_1
-+        :pswitch_0
-+    .end packed-switch
 +.end method
 +
 +.method static blacklist getSecurityPatchLevel(Z)I
