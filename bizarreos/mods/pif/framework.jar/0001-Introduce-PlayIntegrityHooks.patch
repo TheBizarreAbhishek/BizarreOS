@@ -153,7 +153,7 @@ new file mode 100644
 index 00000000..52e34332
 --- /dev/null
 +++ b/smali_classes6/io/thebizarreabhishek/bizarreos/PlayIntegrityHooks.smali
-@@ -0,0 +1,1038 @@
+@@ -0,0 +1,1032 @@
 +.class public final Lio/thebizarreabhishek/bizarreos/PlayIntegrityHooks;
 +.super Ljava/lang/Object;
 +.source "PlayIntegrityHooks.java"
@@ -545,12 +545,6 @@ index 00000000..52e34332
 +    move-result p0
 +
 +    if-eqz p0, :cond_3
-+
-+    invoke-static {}, Lio/thebizarreabhishek/bizarreos/PlayIntegrityHooks;->shouldBlockKeyAttestation()Z
-+
-+    move-result p0
-+
-+    if-nez p0, :cond_3
 +
 +    invoke-static {}, Lio/thebizarreabhishek/bizarreos/PlayIntegrityHooks;->spoofBuildGms()V
 +

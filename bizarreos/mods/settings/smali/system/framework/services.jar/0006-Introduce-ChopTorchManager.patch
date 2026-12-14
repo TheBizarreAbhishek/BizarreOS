@@ -867,9 +867,7 @@ new file mode 100644
 +    move v0, v1
 +
 +    :cond_vi_max
-+    mul-int/lit8 v0, v0, 0x19
-+
-+    add-int/lit8 v0, v0, 0x5
++    mul-int/lit8 v0, v0, 0x1e
 +
 +    iput v0, p0, Lio/thebizarreabhishek/bizarreos/ChopTorchManager;->mVibAmplitude:I
 +
@@ -1286,10 +1284,12 @@ new file mode 100644
 +
 +    if-gtz v3, :cond_amp_ok
 +
-+    const/16 v3, 0xcd
++    const/16 v3, 0xf0
 +
 +    :cond_amp_ok
-+    const-wide/16 v1, 0x64
++    int-to-long v1, v3
++
++    const/4 v3, -0x1
 +
 +    invoke-static {v1, v2, v3}, Landroid/os/VibrationEffect;->createOneShot(JI)Landroid/os/VibrationEffect;
 +
