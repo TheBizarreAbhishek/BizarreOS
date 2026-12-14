@@ -19,6 +19,29 @@ diff --git a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.sma
 +
 +    :cond_bizarreos_no_bypass
      iget-object v1, p0, Lcom/android/server/pm/PackageSetting;->signatures:Lcom/android/server/pm/PackageSignatures;
+diff --git a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
+--- a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
++++ b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
+@@ -8418,4 +8418,19 @@
+ .method public final doesSignatureMatchForPermissions(Ljava/lang/String;Lcom/android/internal/pm/parsing/pkg/ParsedPackage;I)Z
+     .locals 5
+ 
++    invoke-interface {p2}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lio/thebizarreabhishek/bizarreos/SignatureBypassUtils;->isBypassed(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_bizarreos_no_bypass
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_bizarreos_no_bypass
+     iget-object v0, p0, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
 diff --git a/smali/io/thebizarreabhishek/bizarreos/SignatureBypassUtils.smali b/smali/io/thebizarreabhishek/bizarreos/SignatureBypassUtils.smali
 new file mode 100644
 --- /dev/null
