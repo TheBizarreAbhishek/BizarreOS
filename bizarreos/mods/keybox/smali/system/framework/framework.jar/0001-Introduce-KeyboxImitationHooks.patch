@@ -9819,7 +9819,7 @@ new file mode 100644
 index 00000000..c6bc67e8
 --- /dev/null
 +++ b/smali_classes6/io/thebizarreabhishek/bizarreos/KeyboxUtils.smali
-@@ -0,0 +1,2433 @@
+@@ -0,0 +1,2430 @@
 +.class final Lio/thebizarreabhishek/bizarreos/KeyboxUtils;
 +.super Ljava/lang/Object;
 +.source "KeyboxUtils.java"

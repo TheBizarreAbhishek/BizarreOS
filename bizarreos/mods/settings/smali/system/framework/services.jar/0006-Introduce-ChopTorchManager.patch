@@ -1,7 +1,7 @@
 diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/server/SystemServer.smali
 --- a/smali/com/android/server/SystemServer.smali
 +++ b/smali/com/android/server/SystemServer.smali
-@@ -13775,6 +13775,8 @@
+@@ -13775,8 +13775,10 @@
      const-string/jumbo v0, "MakeWindowManagerServiceReady"
  
      invoke-virtual {v2, v0}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
