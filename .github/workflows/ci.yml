@@ -168,10 +168,12 @@ jobs:
       - name: Build ROM
         run: ./scripts/make_rom.sh
 
-      - name: Build flashable zip
+      - name: Build flashable zip and Odin tar
         run: |
           rm -rf "$APKTOOL_DIR" "$WORK_DIR"
           ./scripts/build_flashable_zip.sh "$OUT_DIR"/*-target_files.zip
+          ./scripts/build_odin_tar.sh "$OUT_DIR"/*-target_files.zip
+          rm -f "$OUT_DIR"/*-target_files.zip
 
       - name: Upload to SourceForge, Gofile, and create GitHub Release
         env:
@@ -181,43 +183,61 @@ jobs:
           SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
         run: |
           ZIP_FILE=$(ls "$OUT_DIR"/BizarreOS_*-sign.zip | head -n 1)
+          TAR_FILE=$(ls "$OUT_DIR"/BizarreOS_*-ODIN.tar.md5 | head -n 1)
           ZIP_NAME=$(basename "$ZIP_FILE")
+          TAR_NAME=$(basename "$TAR_FILE")
           ZIP_SIZE=$(du -h "$ZIP_FILE" | cut -f1)
-          SHA256=$(sha256sum "$ZIP_FILE" | awk '{print $1}')
+          TAR_SIZE=$(du -h "$TAR_FILE" | cut -f1)
+          ZIP_SHA256=$(sha256sum "$ZIP_FILE" | awk '{print $1}')
+          TAR_SHA256=$(sha256sum "$TAR_FILE" | awk '{print $1}')
 
-          SF_URL=""
+          SF_ZIP_URL=""
+          SF_TAR_URL=""
           if [[ -n "$SF_USER" && -n "$SF_PROJECT" && -n "$SF_SSH_KEY" ]]; then
             mkdir -p ~/.ssh
             printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_key
             chmod 600 ~/.ssh/sf_key
             printf 'mkdir %s\n' "${{ matrix.target }}" | sftp -b - -i ~/.ssh/sf_key -o StrictHostKeyChecking=no "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}" || true
-            if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no" "$ZIP_FILE" "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
-              SF_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${ZIP_NAME}/download"
+            if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no" "$ZIP_FILE" "$TAR_FILE" "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
+              SF_ZIP_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${ZIP_NAME}/download"
+              SF_TAR_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${TAR_NAME}/download"
             fi
           fi
 
-          GOFILE_URL=""
+          GOFILE_ZIP_URL=""
+          GOFILE_TAR_URL=""
           SERVER=$(curl -sS https://api.gofile.io/servers | jq -r '.data.servers[0].name // empty') || true
           if [[ -n "$SERVER" ]]; then
-            RESP=$(curl -sS -F "file=@${ZIP_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
-            GOFILE_URL=$(echo "$RESP" | jq -r '.data.downloadPage // empty') || true
+            RESP_ZIP=$(curl -sS -F "file=@${ZIP_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
+            GOFILE_ZIP_URL=$(echo "$RESP_ZIP" | jq -r '.data.downloadPage // empty') || true
+            RESP_TAR=$(curl -sS -F "file=@${TAR_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
+            GOFILE_TAR_URL=$(echo "$RESP_TAR" | jq -r '.data.downloadPage // empty') || true
           fi
 
-          if [[ -z "$SF_URL" && -z "$GOFILE_URL" ]]; then
+          if [[ -z "$SF_ZIP_URL" && -z "$GOFILE_ZIP_URL" ]]; then
             echo "Both SourceForge and Gofile uploads failed"
             exit 1
           fi
 
           {
             echo "## BizarreOS Release (${{ matrix.target }})"
+            echo "### TWRP / OrangeFox Zip"
             echo "- **File:** \`${ZIP_NAME}\` (${ZIP_SIZE})"
-            echo "- **SHA256:** \`${SHA256}\`"
-            [[ -n "$SF_URL" ]] && echo "- **SourceForge (Permanent):** ${SF_URL}"
-            [[ -n "$GOFILE_URL" ]] && echo "- **Gofile (10-day mirror):** ${GOFILE_URL}"
+            echo "- **SHA256:** \`${ZIP_SHA256}\`"
+            [[ -n "$SF_ZIP_URL" ]] && echo "- **SourceForge:** ${SF_ZIP_URL}"
+            [[ -n "$GOFILE_ZIP_URL" ]] && echo "- **Gofile:** ${GOFILE_ZIP_URL}"
+            echo "### Odin AP Tar"
+            echo "- **File:** \`${TAR_NAME}\` (${TAR_SIZE})"
+            echo "- **SHA256:** \`${TAR_SHA256}\`"
+            [[ -n "$SF_TAR_URL" ]] && echo "- **SourceForge:** ${SF_TAR_URL}"
+            [[ -n "$GOFILE_TAR_URL" ]] && echo "- **Gofile:** ${GOFILE_TAR_URL}"
           } >> "$GITHUB_STEP_SUMMARY"
 
           TAG="v1.0.0-${GITHUB_SHA::8}-${{ matrix.target }}"
-          NOTES=$(printf "BizarreOS 1.0.0 (%s)\n\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n" "${{ matrix.target }}" "$ZIP_NAME" "$ZIP_SIZE" "$SHA256")
-          [[ -n "$SF_URL" ]] && NOTES+=$(printf -- "- **Download (SourceForge - Permanent):** %s\n" "$SF_URL")
-          [[ -n "$GOFILE_URL" ]] && NOTES+=$(printf -- "- **Mirror (Gofile):** %s\n" "$GOFILE_URL")
+          NOTES=$(printf "BizarreOS 1.0.0 (%s)\n\n### Recovery Zip (TWRP / OrangeFox)\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n" "${{ matrix.target }}" "$ZIP_NAME" "$ZIP_SIZE" "$ZIP_SHA256")
+          [[ -n "$SF_ZIP_URL" ]] && NOTES+=$(printf -- "- **Download (SourceForge):** %s\n" "$SF_ZIP_URL")
+          [[ -n "$GOFILE_ZIP_URL" ]] && NOTES+=$(printf -- "- **Mirror (Gofile):** %s\n" "$GOFILE_ZIP_URL")
+          NOTES+=$(printf "\n### Odin AP Package\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n" "$TAR_NAME" "$TAR_SIZE" "$TAR_SHA256")
+          [[ -n "$SF_TAR_URL" ]] && NOTES+=$(printf -- "- **Download (SourceForge):** %s\n" "$SF_TAR_URL")
+          [[ -n "$GOFILE_TAR_URL" ]] && NOTES+=$(printf -- "- **Mirror (Gofile):** %s\n" "$GOFILE_TAR_URL")
           gh release create "$TAG" --title "BizarreOS 1.0.0 (${{ matrix.target }} - ${GITHUB_SHA::8})" --notes "$NOTES" --target "$GITHUB_SHA"
