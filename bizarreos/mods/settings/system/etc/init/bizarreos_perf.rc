@@ -1,4 +1,9 @@
-on property:sys.boot_completed=1 && property:persist.sys.bizarreos.oc=true
+on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_oc=true
+    setprop persist.sys.bizarreos.oc false
+    setprop persist.sys.bizarreos.perf_guard_oc false
+
+on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_oc=false && property:persist.sys.bizarreos.oc=true
+    setprop persist.sys.bizarreos.perf_guard_oc true
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2210000
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2704000
     write /sys/kernel/gpu/gpu_max_clock 1053000
@@ -13,7 +18,12 @@ on property:persist.sys.bizarreos.oc=false
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2400000
     write /sys/kernel/gpu/gpu_max_clock 949000
 
-on property:sys.boot_completed=1 && property:persist.sys.bizarreos.uv=true
+on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_uv=true
+    setprop persist.sys.bizarreos.uv false
+    setprop persist.sys.bizarreos.perf_guard_uv false
+
+on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_uv=false && property:persist.sys.bizarreos.uv=true
+    setprop persist.sys.bizarreos.perf_guard_uv true
     write /sys/kernel/percent_margin/cpucl0_margin_percent -2
     write /sys/kernel/percent_margin/cpucl1_margin_percent -2
     write /sys/kernel/percent_margin/dsu_margin_percent -2

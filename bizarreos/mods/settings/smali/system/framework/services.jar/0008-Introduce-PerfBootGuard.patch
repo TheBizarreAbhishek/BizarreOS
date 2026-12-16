@@ -1,0 +1,112 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: TheBizarreAbhishek <164913157+TheBizarreAbhishek@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 18:36:00 +0530
+Subject: [PATCH] Introduce PerfBootGuard
+
+---
+ .../thebizarreabhishek/bizarreos/ChopTorchManager.smali  |  2 +
+ .../thebizarreabhishek/bizarreos/PerfBootGuard$1.smali   | 29 +++++++++++
+ .../thebizarreabhishek/bizarreos/PerfBootGuard.smali     | 42 ++++++++++++++++
+ 3 files changed, 73 insertions(+)
+ create mode 100644 smali/io/thebizarreabhishek/bizarreos/PerfBootGuard$1.smali
+ create mode 100644 smali/io/thebizarreabhishek/bizarreos/PerfBootGuard.smali
+
+diff --git a/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager.smali b/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager.smali
+index 1111111..2222222 100644
+--- a/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager.smali
++++ b/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager.smali
+@@ -344,7 +344,9 @@
+     sput-object v1, Lio/thebizarreabhishek/bizarreos/ChopTorchManager;->sInstance:Lio/thebizarreabhishek/bizarreos/ChopTorchManager;
+     :try_end_0
+     .catchall {:try_start_0 .. :try_end_0} :catchall_0
+ 
+     :catchall_0
+     :cond_1
++    invoke-static {}, Lio/thebizarreabhishek/bizarreos/PerfBootGuard;->init()V
++
+     return-void
+diff --git a/smali/io/thebizarreabhishek/bizarreos/PerfBootGuard$1.smali b/smali/io/thebizarreabhishek/bizarreos/PerfBootGuard$1.smali
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/smali/io/thebizarreabhishek/bizarreos/PerfBootGuard$1.smali
+@@ -0,0 +1,29 @@
++.class Lio/thebizarreabhishek/bizarreos/PerfBootGuard$1;
++.super Ljava/lang/Object;
++.source "PerfBootGuard.java"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# direct methods
++.method constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public run()V
++    .locals 1
++
++    const-string p0, "persist.sys.bizarreos.perf_guard_oc"
++
++    const-string v0, "false"
++
++    invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
++
++    const-string p0, "persist.sys.bizarreos.perf_guard_uv"
++
++    invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
+diff --git a/smali/io/thebizarreabhishek/bizarreos/PerfBootGuard.smali b/smali/io/thebizarreabhishek/bizarreos/PerfBootGuard.smali
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/smali/io/thebizarreabhishek/bizarreos/PerfBootGuard.smali
+@@ -0,0 +1,42 @@
++.class public Lio/thebizarreabhishek/bizarreos/PerfBootGuard;
++.super Ljava/lang/Object;
++.source "PerfBootGuard.java"
++
++
++# direct methods
++.method public constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static init()V
++    .locals 4
++
++    :try_start_0
++    new-instance v0, Landroid/os/Handler;
++
++    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    new-instance v1, Lio/thebizarreabhishek/bizarreos/PerfBootGuard$1;
++
++    invoke-direct {v1}, Lio/thebizarreabhishek/bizarreos/PerfBootGuard$1;-><init>()V
++
++    const-wide/32 v2, 0xafc8
++
++    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    :catchall_0
++    return-void
++.end method
