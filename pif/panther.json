@@ -1,6 +1,6 @@
 {
-  "VERSION": "20261215",
-  "FINGERPRINT": "google/panther_beta/panther:CANARY/ZP11.261016.008/16754936:user/release-keys",
+  "VERSION": "20261216",
+  "FINGERPRINT": "google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys",
   "SECURITY_PATCH": "2026-12-05",
   "DEVICE_INITIAL_SDK_INT": "33"
 }
