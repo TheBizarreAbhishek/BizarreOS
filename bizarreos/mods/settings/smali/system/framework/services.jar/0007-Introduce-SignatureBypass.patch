@@ -13,7 +13,7 @@ diff --git a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.sma
 +
 +    if-eqz v1, :cond_bizarreos_no_bypass
 +
-+    const/4 v1, 0x1
++    const/4 v1, 0x0
 +
 +    return v1
 +

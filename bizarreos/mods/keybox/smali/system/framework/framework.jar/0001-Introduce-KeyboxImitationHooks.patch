@@ -2265,7 +2265,7 @@ new file mode 100644
 index 00000000..23b13b4b
 --- /dev/null
 +++ b/smali_classes6/io/thebizarreabhishek/bizarreos/KeyboxChainGenerator.smali
-@@ -0,0 +1,1596 @@
+@@ -0,0 +1,1674 @@
 +.class final Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator;
 +.super Ljava/lang/Object;
 +.source "KeyboxChainGenerator.java"
@@ -3034,11 +3034,17 @@ index 00000000..23b13b4b
 +
 +    if-eqz p2, :cond_d
 +
++    const-string p2, "persist.sys.pif.brand"
++
++    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->brand:[B
++
++    invoke-static {p2, v4}, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator;->getSpoofedIdBytes(Ljava/lang/String;[B)[B
++
++    move-result-object v4
++
 +    new-instance p2, Lcom/android/internal/org/bouncycastle/asn1/DERTaggedObject;
 +
 +    new-instance v2, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;
-+
-+    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->brand:[B
 +
 +    invoke-direct {v2, v4}, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;-><init>([B)V
 +
@@ -3053,11 +3059,17 @@ index 00000000..23b13b4b
 +
 +    if-eqz p2, :cond_e
 +
++    const-string p2, "persist.sys.pif.device"
++
++    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->device:[B
++
++    invoke-static {p2, v4}, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator;->getSpoofedIdBytes(Ljava/lang/String;[B)[B
++
++    move-result-object v4
++
 +    new-instance p2, Lcom/android/internal/org/bouncycastle/asn1/DERTaggedObject;
 +
 +    new-instance v2, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;
-+
-+    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->device:[B
 +
 +    invoke-direct {v2, v4}, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;-><init>([B)V
 +
@@ -3072,11 +3084,17 @@ index 00000000..23b13b4b
 +
 +    if-eqz p2, :cond_f
 +
++    const-string p2, "persist.sys.pif.product"
++
++    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->product:[B
++
++    invoke-static {p2, v4}, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator;->getSpoofedIdBytes(Ljava/lang/String;[B)[B
++
++    move-result-object v4
++
 +    new-instance p2, Lcom/android/internal/org/bouncycastle/asn1/DERTaggedObject;
 +
 +    new-instance v2, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;
-+
-+    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->product:[B
 +
 +    invoke-direct {v2, v4}, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;-><init>([B)V
 +
@@ -3091,11 +3109,17 @@ index 00000000..23b13b4b
 +
 +    if-eqz p2, :cond_10
 +
++    const-string p2, "persist.sys.pif.manufacturer"
++
++    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->manufacturer:[B
++
++    invoke-static {p2, v4}, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator;->getSpoofedIdBytes(Ljava/lang/String;[B)[B
++
++    move-result-object v4
++
 +    new-instance p2, Lcom/android/internal/org/bouncycastle/asn1/DERTaggedObject;
 +
 +    new-instance v2, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;
-+
-+    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->manufacturer:[B
 +
 +    invoke-direct {v2, v4}, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;-><init>([B)V
 +
@@ -3110,11 +3134,17 @@ index 00000000..23b13b4b
 +
 +    if-eqz p2, :cond_11
 +
++    const-string p2, "persist.sys.pif.model"
++
++    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->model:[B
++
++    invoke-static {p2, v4}, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator;->getSpoofedIdBytes(Ljava/lang/String;[B)[B
++
++    move-result-object v4
++
 +    new-instance p2, Lcom/android/internal/org/bouncycastle/asn1/DERTaggedObject;
 +
 +    new-instance v2, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;
-+
-+    iget-object v4, p0, Lio/thebizarreabhishek/bizarreos/KeyboxChainGenerator$KeyGenParameters;->model:[B
 +
 +    invoke-direct {v2, v4}, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;-><init>([B)V
 +
@@ -3861,6 +3891,54 @@ index 00000000..23b13b4b
 +    invoke-direct {p0, v5}, Lcom/android/internal/org/bouncycastle/asn1/DEROctetString;-><init>(Lcom/android/internal/org/bouncycastle/asn1/ASN1Encodable;)V
 +
 +    return-object p0
++.end method
++
++.method private static blacklist getSpoofedIdBytes(Ljava/lang/String;[B)[B
++    .locals 2
++
++    const-string v0, "persist.sys.bizarreos.pif"
++
++    const/4 v1, 0x1
++
++    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    return-object p1
++
++    :cond_0
++    const-string v0, "null"
++
++    invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    if-eqz p0, :cond_1
++
++    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v1
++
++    if-nez v1, :cond_1
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :cond_1
++
++    sget-object p1, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
++
++    invoke-virtual {p0, p1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
++
++    move-result-object p0
++
++    return-object p0
++
++    :cond_1
++    return-object p1
 +.end method
 diff --git a/smali_classes6/io/thebizarreabhishek/bizarreos/KeyboxDbHelper.smali b/smali_classes6/io/thebizarreabhishek/bizarreos/KeyboxDbHelper.smali
 new file mode 100644

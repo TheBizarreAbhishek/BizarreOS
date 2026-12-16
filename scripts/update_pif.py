@@ -10,29 +10,29 @@ import urllib.error
 import urllib.request
 
 PRODUCTS = [
-    ("bluejay_beta", "bluejay", "32"),
-    ("panther_beta", "panther", "33"),
-    ("cheetah_beta", "cheetah", "33"),
-    ("lynx_beta", "lynx", "33"),
-    ("felix_beta", "felix", "33"),
-    ("tangorpro_beta", "tangorpro", "33"),
-    ("shiba_beta", "shiba", "34"),
-    ("husky_beta", "husky", "34"),
-    ("akita_beta", "akita", "34"),
-    ("tokay_beta", "tokay", "34"),
-    ("caiman_beta", "caiman", "34"),
-    ("komodo_beta", "komodo", "34"),
-    ("comet_beta", "comet", "34"),
-    ("tegu_beta", "tegu", "35"),
-    ("frankel_beta", "frankel", "36"),
-    ("blazer_beta", "blazer", "36"),
-    ("mustang_beta", "mustang", "36"),
-    ("rango_beta", "rango", "36"),
-    ("stallion_beta", "stallion", "36"),
-    ("cubs_beta", "cubs", "36"),
-    ("grizzly_beta", "grizzly", "36"),
-    ("kodiak_beta", "kodiak", "36"),
-    ("yogi_beta", "yogi", "36"),
+    ("bluejay_beta", "bluejay", "32", "Pixel 6a"),
+    ("panther_beta", "panther", "33", "Pixel 7"),
+    ("cheetah_beta", "cheetah", "33", "Pixel 7 Pro"),
+    ("lynx_beta", "lynx", "33", "Pixel 7a"),
+    ("felix_beta", "felix", "33", "Pixel Fold"),
+    ("tangorpro_beta", "tangorpro", "33", "Pixel Tablet"),
+    ("shiba_beta", "shiba", "34", "Pixel 8"),
+    ("husky_beta", "husky", "34", "Pixel 8 Pro"),
+    ("akita_beta", "akita", "34", "Pixel 8a"),
+    ("tokay_beta", "tokay", "34", "Pixel 9"),
+    ("caiman_beta", "caiman", "34", "Pixel 9 Pro"),
+    ("komodo_beta", "komodo", "34", "Pixel 9 Pro XL"),
+    ("comet_beta", "comet", "34", "Pixel 9 Pro Fold"),
+    ("tegu_beta", "tegu", "35", "Pixel 9a"),
+    ("frankel_beta", "frankel", "36", "Pixel 10"),
+    ("blazer_beta", "blazer", "36", "Pixel 10 Pro"),
+    ("mustang_beta", "mustang", "36", "Pixel 10 Pro XL"),
+    ("rango_beta", "rango", "36", "Pixel 10 Pro Fold"),
+    ("stallion_beta", "stallion", "36", "Pixel 10a"),
+    ("cubs_beta", "cubs", "36", "Pixel 11"),
+    ("grizzly_beta", "grizzly", "36", "Pixel 11 Pro"),
+    ("kodiak_beta", "kodiak", "36", "Pixel 11 Pro XL"),
+    ("yogi_beta", "yogi", "36", "Pixel 11 Pro Fold"),
 ]
 
 
@@ -98,7 +98,7 @@ def main() -> int:
     default_pif = None
     updated_count = 0
 
-    for product, device, sdk in PRODUCTS:
+    for product, device, sdk, model in PRODUCTS:
         latest, is_canary = fetch_build_for_product(key, product)
         if not latest:
             continue
@@ -108,6 +108,14 @@ def main() -> int:
         pif = {
             "VERSION": version,
             "FINGERPRINT": f"google/{product}/{device}:CANARY/{build_id}/{incremental}:user/release-keys",
+            "MANUFACTURER": "Google",
+            "MODEL": model,
+            "BRAND": "google",
+            "PRODUCT": product,
+            "DEVICE": device,
+            "RELEASE": "CANARY",
+            "ID": build_id,
+            "INCREMENTAL": incremental,
             "SECURITY_PATCH": sec_patch,
             "DEVICE_INITIAL_SDK_INT": sdk,
         }

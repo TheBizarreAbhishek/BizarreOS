@@ -1,6 +1,14 @@
 {
   "VERSION": "20261216",
   "FINGERPRINT": "google/frankel_beta/frankel:CANARY/ZP11.261120.006/17159518:user/release-keys",
+  "MANUFACTURER": "Google",
+  "MODEL": "Pixel 10",
+  "BRAND": "google",
+  "PRODUCT": "frankel_beta",
+  "DEVICE": "frankel",
+  "RELEASE": "CANARY",
+  "ID": "ZP11.261120.006",
+  "INCREMENTAL": "17159518",
   "SECURITY_PATCH": "2026-12-05",
   "DEVICE_INITIAL_SDK_INT": "36"
 }

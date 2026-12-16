@@ -153,7 +153,7 @@ new file mode 100644
 index 00000000..52e34332
 --- /dev/null
 +++ b/smali_classes6/io/thebizarreabhishek/bizarreos/PlayIntegrityHooks.smali
-@@ -0,0 +1,1032 @@
+@@ -0,0 +1,1040 @@
 +.class public final Lio/thebizarreabhishek/bizarreos/PlayIntegrityHooks;
 +.super Ljava/lang/Object;
 +.source "PlayIntegrityHooks.java"
@@ -809,6 +809,14 @@ index 00000000..52e34332
 +.method private static blacklist spoofBuildGms()V
 +    .locals 4
 +
++    :try_start_pif_so
++    const-string v0, "/system/lib64/libbizarreos_pif.so"
++
++    invoke-static {v0}, Ljava/lang/System;->load(Ljava/lang/String;)V
++    :try_end_pif_so
++    .catchall {:try_start_pif_so .. :try_end_pif_so} :catch_pif_so
++
++    :catch_pif_so
 +    const-string v0, "persist.sys.pif.product"
 +
 +    const-string v1, "null"

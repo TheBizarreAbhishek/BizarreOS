@@ -21,6 +21,10 @@ if [ ! -f "$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/io/thebiza
         'shouldBlockKeyAttestation()Z' 'true'
 fi
 
+if [ -f "$MODPATH/system/system/lib64/libbizarreos_pif.so" ]; then
+    ADD_TO_WORK_DIR "$MODPATH" "system" "system/lib64/libbizarreos_pif.so" 0 0 644 "u:object_r:system_lib_file:s0"
+fi
+
 # Android 17 ART blocks Field.set() on public static final fields; strip final on spoofed Build fields
 python3 - "$APKTOOL_DIR" <<'PY'
 import glob, os, re, sys
