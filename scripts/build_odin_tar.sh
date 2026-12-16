@@ -57,6 +57,18 @@ PRINT_USAGE()
     echo "Usage: build_odin_tar [options] <target-files.zip>" >&2
     echo " -o, --output : Specify the output .tar.md5 path, defaults to $OUT_DIR" >&2
 }
+
+GET_SUPER_GROUP_SIZE()
+{
+    local GROUP_NAME
+    GROUP_NAME="$(tr "[:lower:]" "[:upper:]" <<< "$TARGET_SUPER_GROUP_NAME")"
+
+    local VAR="TARGET_${GROUP_NAME}_SIZE"
+
+    _CHECK_NON_EMPTY_PARAM "$VAR" "${!VAR}" || exit 1
+
+    echo "${!VAR}"
+}
 # ]
 
 PREPARE_SCRIPT "$@"
