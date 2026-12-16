@@ -1,0 +1,32 @@
+on property:sys.boot_completed=1 && property:persist.sys.bizarreos.oc=true
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2210000
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2704000
+    write /sys/kernel/gpu/gpu_max_clock 1053000
+
+on property:persist.sys.bizarreos.oc=true
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2210000
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2704000
+    write /sys/kernel/gpu/gpu_max_clock 1053000
+
+on property:persist.sys.bizarreos.oc=false
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2002000
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2400000
+    write /sys/kernel/gpu/gpu_max_clock 949000
+
+on property:sys.boot_completed=1 && property:persist.sys.bizarreos.uv=true
+    write /sys/kernel/percent_margin/cpucl0_margin_percent -2
+    write /sys/kernel/percent_margin/cpucl1_margin_percent -2
+    write /sys/kernel/percent_margin/dsu_margin_percent -2
+    write /sys/kernel/percent_margin/g3d_margin_percent -2
+
+on property:persist.sys.bizarreos.uv=true
+    write /sys/kernel/percent_margin/cpucl0_margin_percent -2
+    write /sys/kernel/percent_margin/cpucl1_margin_percent -2
+    write /sys/kernel/percent_margin/dsu_margin_percent -2
+    write /sys/kernel/percent_margin/g3d_margin_percent -2
+
+on property:persist.sys.bizarreos.uv=false
+    write /sys/kernel/percent_margin/cpucl0_margin_percent 0
+    write /sys/kernel/percent_margin/cpucl1_margin_percent 0
+    write /sys/kernel/percent_margin/dsu_margin_percent 0
+    write /sys/kernel/percent_margin/g3d_margin_percent 0

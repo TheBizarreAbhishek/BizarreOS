@@ -13,4 +13,7 @@
     <SecSwitchPreference android:title="@string/bizarreos_games_spoof_title" android:key="bizarreos_games_spoof" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.GamesPropsPreferenceController" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreferenceScreen android:title="@string/bizarreos_chop_torch_title" android:summary="@string/bizarreos_chop_torch_summary" android:key="bizarreos_chop_torch" android:fragment="io.thebizarreabhishek.bizarreos.settings.extra.ChopTorchSettingsFragment" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.ChopTorchPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/bizarreos_oc_title" android:summary="@string/bizarreos_oc_summary" android:key="bizarreos_oc" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.OverclockPreferenceController" />
+    <SecSwitchPreference android:title="@string/bizarreos_uv_title" android:summary="@string/bizarreos_uv_summary" android:key="bizarreos_uv" settings:controller="io.thebizarreabhishek.bizarreos.settings.extra.UndervoltPreferenceController" />
 </PreferenceScreen>

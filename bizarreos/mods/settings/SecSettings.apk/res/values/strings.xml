@@ -67,4 +67,8 @@
     <string name="bizarreos_chop_torch_title">Chop-chop flashlight</string>
     <string name="bizarreos_chop_torch_vib_intensity_title">Vibration intensity</string>
     <string name="bizarreos_chop_torch_vibrate_title">Vibrate on toggle</string>
+    <string name="bizarreos_oc_summary">Unlock 2.21 / 2.70 GHz CPU and 1053 MHz GPU frequencies</string>
+    <string name="bizarreos_oc_title">CPU &amp; GPU overclock</string>
+    <string name="bizarreos_uv_summary">Lower CPU, DSU, and GPU voltage by 2% for better efficiency</string>
+    <string name="bizarreos_uv_title">Safe undervolt (-2%)</string>
 </resources>

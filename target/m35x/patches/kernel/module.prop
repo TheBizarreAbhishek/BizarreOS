@@ -1,0 +1,4 @@
+id=kernel
+name=Bizarre Kernel (Clean)
+author=TheBizarreAbhishek
+description=Bakes the latest clean (non-root) Bizarre Kernel Image into boot.img for m35x.
