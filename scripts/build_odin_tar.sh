@@ -67,7 +67,7 @@ mkdir -p "$WORK_STAGE"
 trap 'rm -rf "$WORK_STAGE"' EXIT INT
 
 LOG_STEP_IN "- Extracting images from target-files zip"
-EVAL "unzip -q -j \"$TARGET_ZIP\" \"IMAGES/*.img\" -d \"$WORK_STAGE\"" || exit 1
+EVAL "unzip -q -j \"$TARGET_ZIP\" \"*.img\" -d \"$WORK_STAGE\"" || exit 1
 rm -f "$WORK_STAGE/unsparse_super_empty.img"
 
 DYN_PARTS=("system" "vendor" "product" "system_ext" "odm" "vendor_dlkm" "odm_dlkm" "system_dlkm")
