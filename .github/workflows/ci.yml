@@ -173,21 +173,38 @@ jobs:
           rm -rf "$APKTOOL_DIR" "$WORK_DIR"
           ./scripts/build_flashable_zip.sh "$OUT_DIR"/*-target_files.zip
 
-      - name: Upload to Gofile and create GitHub Release
+      - name: Upload to SourceForge, Gofile, and create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          SF_USER: ${{ secrets.SF_USER }}
+          SF_PROJECT: ${{ secrets.SF_PROJECT }}
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
         run: |
           ZIP_FILE=$(ls "$OUT_DIR"/BizarreOS_*-sign.zip | head -n 1)
           ZIP_NAME=$(basename "$ZIP_FILE")
           ZIP_SIZE=$(du -h "$ZIP_FILE" | cut -f1)
           SHA256=$(sha256sum "$ZIP_FILE" | awk '{print $1}')
 
-          SERVER=$(curl -sS https://api.gofile.io/servers | jq -r '.data.servers[0].name')
-          RESP=$(curl -sS -F "file=@${ZIP_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile")
-          echo "$RESP"
-          GOFILE_URL=$(echo "$RESP" | jq -r '.data.downloadPage')
-          if [[ -z "$GOFILE_URL" || "$GOFILE_URL" == "null" ]]; then
-            echo "Gofile upload failed"
+          SF_URL=""
+          if [[ -n "$SF_USER" && -n "$SF_PROJECT" && -n "$SF_SSH_KEY" ]]; then
+            mkdir -p ~/.ssh
+            printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_key
+            chmod 600 ~/.ssh/sf_key
+            printf 'mkdir %s\n' "${{ matrix.target }}" | sftp -b - -i ~/.ssh/sf_key -o StrictHostKeyChecking=no "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}" || true
+            if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no" "$ZIP_FILE" "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
+              SF_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${ZIP_NAME}/download"
+            fi
+          fi
+
+          GOFILE_URL=""
+          SERVER=$(curl -sS https://api.gofile.io/servers | jq -r '.data.servers[0].name // empty') || true
+          if [[ -n "$SERVER" ]]; then
+            RESP=$(curl -sS -F "file=@${ZIP_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
+            GOFILE_URL=$(echo "$RESP" | jq -r '.data.downloadPage // empty') || true
+          fi
+
+          if [[ -z "$SF_URL" && -z "$GOFILE_URL" ]]; then
+            echo "Both SourceForge and Gofile uploads failed"
             exit 1
           fi
 
@@ -195,9 +212,12 @@ jobs:
             echo "## BizarreOS Release (${{ matrix.target }})"
             echo "- **File:** \`${ZIP_NAME}\` (${ZIP_SIZE})"
             echo "- **SHA256:** \`${SHA256}\`"
-            echo "- **Gofile Download:** ${GOFILE_URL}"
+            [[ -n "$SF_URL" ]] && echo "- **SourceForge (Permanent):** ${SF_URL}"
+            [[ -n "$GOFILE_URL" ]] && echo "- **Gofile (10-day mirror):** ${GOFILE_URL}"
           } >> "$GITHUB_STEP_SUMMARY"
 
           TAG="v1.0.0-${GITHUB_SHA::8}-${{ matrix.target }}"
-          NOTES=$(printf "BizarreOS 1.0.0 (%s)\n\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n- **Download (Gofile):** %s\n" "${{ matrix.target }}" "$ZIP_NAME" "$ZIP_SIZE" "$SHA256" "$GOFILE_URL")
+          NOTES=$(printf "BizarreOS 1.0.0 (%s)\n\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n" "${{ matrix.target }}" "$ZIP_NAME" "$ZIP_SIZE" "$SHA256")
+          [[ -n "$SF_URL" ]] && NOTES+=$(printf -- "- **Download (SourceForge - Permanent):** %s\n" "$SF_URL")
+          [[ -n "$GOFILE_URL" ]] && NOTES+=$(printf -- "- **Mirror (Gofile):** %s\n" "$GOFILE_URL")
           gh release create "$TAG" --title "BizarreOS 1.0.0 (${{ matrix.target }} - ${GITHUB_SHA::8})" --notes "$NOTES" --target "$GITHUB_SHA"
