@@ -222,7 +222,7 @@ diff --git a/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager.smali b/smal
 new file mode 100644
 --- /dev/null
 +++ b/smali/io/thebizarreabhishek/bizarreos/ChopTorchManager.smali
-@@ -0,0 +1,1342 @@
+@@ -0,0 +1,1338 @@
 +.class public final Lio/thebizarreabhishek/bizarreos/ChopTorchManager;
 +.super Ljava/lang/Object;
 +.source "ChopTorchManager.java"
@@ -813,11 +813,11 @@ new file mode 100644
 +    :cond_2
 +    int-to-float v0, v0
 +
-+    const v1, 0x400ccccd    # 2.2f
++    const v1, 0x40600000    # 3.5f
 +
 +    mul-float/2addr v0, v1
 +
-+    const/high16 v1, 0x42200000    # 40.0f
++    const/high16 v1, 0x425c0000    # 55.0f
 +
 +    sub-float/2addr v1, v0
 +
@@ -1446,10 +1446,6 @@ new file mode 100644
 +    mul-float/2addr v1, v1
 +
 +    add-float/2addr v0, v1
-+
-+    mul-float/2addr p1, p1
-+
-+    add-float/2addr v0, p1
 +
 +    float-to-double v0, v0
 +
