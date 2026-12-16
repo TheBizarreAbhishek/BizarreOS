@@ -197,8 +197,8 @@ jobs:
             mkdir -p ~/.ssh
             printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_key
             chmod 600 ~/.ssh/sf_key
-            printf 'mkdir %s\n' "${{ matrix.target }}" | sftp -b - -i ~/.ssh/sf_key -o StrictHostKeyChecking=no "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}" || true
-            if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no" "$ZIP_FILE" "$TAR_FILE" "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
+            printf 'mkdir %s\n' "${{ matrix.target }}" | sftp -b - -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}" || true
+            if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes" "$ZIP_FILE" "$TAR_FILE" "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
               SF_ZIP_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${ZIP_NAME}/download"
               SF_TAR_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${TAR_NAME}/download"
             fi
@@ -240,4 +240,15 @@ jobs:
           NOTES+=$(printf "\n### Odin AP Package\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n" "$TAR_NAME" "$TAR_SIZE" "$TAR_SHA256")
           [[ -n "$SF_TAR_URL" ]] && NOTES+=$(printf -- "- **Download (SourceForge):** %s\n" "$SF_TAR_URL")
           [[ -n "$GOFILE_TAR_URL" ]] && NOTES+=$(printf -- "- **Mirror (Gofile):** %s\n" "$GOFILE_TAR_URL")
-          gh release create "$TAG" --title "BizarreOS 1.0.0 (${{ matrix.target }} - ${GITHUB_SHA::8})" --notes "$NOTES" --target "$GITHUB_SHA"
+          PAYLOAD=$(jq -n \
+            --arg tag "$TAG" \
+            --arg target "$GITHUB_SHA" \
+            --arg name "BizarreOS 1.0.0 (${{ matrix.target }} - ${GITHUB_SHA::8})" \
+            --arg body "$NOTES" \
+            '{tag_name: $tag, target_commitish: $target, name: $name, body: $body}')
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/releases" \
+            -d "$PAYLOAD"
