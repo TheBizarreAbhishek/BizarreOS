@@ -116,7 +116,8 @@ EVAL "tar -H ustar -C \"$WORK_STAGE\" -c -f \"$RAW_TAR\" \$(cd \"$WORK_STAGE\" &
 if [[ "$OUTPUT_FILE" == *.md5 ]]; then
     (
         cd "$(dirname "$RAW_TAR")" || exit 1
-        md5sum -t "$(basename "$RAW_TAR")" >> "$(basename "$RAW_TAR")"
+        MD5_LINE="$(md5sum -t "$(basename "$RAW_TAR")")"
+        printf '%s\n' "$MD5_LINE" >> "$(basename "$RAW_TAR")"
         mv "$(basename "$RAW_TAR")" "$(basename "$OUTPUT_FILE")"
     ) || exit 1
 fi
