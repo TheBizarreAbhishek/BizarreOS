@@ -199,8 +199,8 @@ jobs:
             printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_key
             chmod 600 ~/.ssh/sf_key
             for attempt in 1 2 3; do
-              printf 'mkdir %s\n' "${{ matrix.target }}" | sftp -b - -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}" || true
-              if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes" "$ZIP_FILE" "$TAR_FILE" "${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
+              printf 'mkdir %s\n' "${{ matrix.target }}" | sftp -b - -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes "${SF_USER},${SF_PROJECT}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}" || true
+              if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes" "$ZIP_FILE" "$TAR_FILE" "${SF_USER},${SF_PROJECT}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
                 SF_ZIP_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${ZIP_NAME}/download"
                 SF_TAR_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${TAR_NAME}/download"
                 break
