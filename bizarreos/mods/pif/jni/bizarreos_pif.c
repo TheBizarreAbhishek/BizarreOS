@@ -175,12 +175,18 @@ static int patch_got_slot(void **slot, void *new_fn) {
     return 0;
 }
 
+static inline uintptr_t resolve_elf_ptr(ElfW(Addr) val, ElfW(Addr) bias) {
+    if (val == 0) return 0;
+    return (val < bias) ? (uintptr_t)(bias + val) : (uintptr_t)val;
+}
+
 static void process_rel_table(const ElfW(Rela) *relas, size_t count, const ElfW(Sym) *symtab,
                               const char *strtab, ElfW(Addr) load_bias) {
     if (!relas || !symtab || !strtab) return;
     for (size_t i = 0; i < count; i++) {
         uint32_t r_type = ELF64_R_TYPE(relas[i].r_info);
         if (r_type != R_AARCH64_JUMP_SLOT && r_type != R_AARCH64_GLOB_DAT) continue;
+        if (relas[i].r_offset == 0) continue;
         uint32_t sym_idx = ELF64_R_SYM(relas[i].r_info);
         const char *sym_name = strtab + symtab[sym_idx].st_name;
         void **slot = (void **)(load_bias + relas[i].r_offset);
@@ -200,8 +206,9 @@ static void process_rel_table(const ElfW(Rela) *relas, size_t count, const ElfW(
 static int phdr_callback(struct dl_phdr_info *info, size_t size, void *data) {
     (void)size;
     (void)data;
-    if (!info->dlpi_name || info->dlpi_name[0] == '\0') return 0;
+    if (!info->dlpi_name || info->dlpi_name[0] == '\0' || info->dlpi_addr == 0) return 0;
     if (strstr(info->dlpi_name, "libbizarreos_pif.so") != NULL ||
+        strstr(info->dlpi_name, "vdso") != NULL ||
         strstr(info->dlpi_name, "/libc.so") != NULL ||
         strstr(info->dlpi_name, "/libdl.so") != NULL ||
         strstr(info->dlpi_name, "/linker64") != NULL) {
@@ -227,12 +234,12 @@ static int phdr_callback(struct dl_phdr_info *info, size_t size, void *data) {
 
     for (; dyn->d_tag != DT_NULL; dyn++) {
         switch (dyn->d_tag) {
-            case DT_SYMTAB: symtab = (const ElfW(Sym) *)dyn->d_un.d_ptr; break;
-            case DT_STRTAB: strtab = (const char *)dyn->d_un.d_ptr; break;
-            case DT_JMPREL: jmprel = (const ElfW(Rela) *)dyn->d_un.d_ptr; break;
+            case DT_SYMTAB: symtab = (const ElfW(Sym) *)resolve_elf_ptr(dyn->d_un.d_ptr, info->dlpi_addr); break;
+            case DT_STRTAB: strtab = (const char *)resolve_elf_ptr(dyn->d_un.d_ptr, info->dlpi_addr); break;
+            case DT_JMPREL: jmprel = (const ElfW(Rela) *)resolve_elf_ptr(dyn->d_un.d_ptr, info->dlpi_addr); break;
             case DT_PLTRELSZ: pltrelsz = (size_t)dyn->d_un.d_val; break;
             case DT_PLTREL: pltrel_type = (int)dyn->d_un.d_val; break;
-            case DT_RELA: rela = (const ElfW(Rela) *)dyn->d_un.d_ptr; break;
+            case DT_RELA: rela = (const ElfW(Rela) *)resolve_elf_ptr(dyn->d_un.d_ptr, info->dlpi_addr); break;
             case DT_RELASZ: relasz = (size_t)dyn->d_un.d_val; break;
         }
     }
