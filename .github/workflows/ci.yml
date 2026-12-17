@@ -279,3 +279,29 @@ jobs:
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "https://api.github.com/repos/${{ github.repository }}/releases" \
             -d "$PAYLOAD"
+
+          # Keep only the latest 3 GitHub Releases (and their tags)
+          OLD_RELEASES=$(curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${{ github.repository }}/releases?per_page=100" \
+            | jq -r '.[3:][] | "\(.id) \(.tag_name)"') || true
+          while read -r REL_ID REL_TAG; do
+            [[ -z "$REL_ID" ]] && continue
+            curl -fsSL -X DELETE \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              "https://api.github.com/repos/${{ github.repository }}/releases/${REL_ID}" || true
+            curl -fsSL -X DELETE \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              "https://api.github.com/repos/${{ github.repository }}/git/refs/tags/${REL_TAG}" || true
+          done <<< "$OLD_RELEASES"
+
+          # Keep only the latest 3 builds (6 files: .zip + .tar.md5) on Google Drive
+          if [[ -n "$RCLONE_CONF" ]] && command -v rclone >/dev/null 2>&1; then
+            OLD_GDRIVE=$(rclone lsf "gdrive:BizarreOS/${{ matrix.target }}" --files-only --format "tp" \
+              | sort -r | tail -n +7 | cut -d';' -f2-) || true
+            while IFS= read -r GFILE; do
+              [[ -z "$GFILE" ]] && continue
+              rclone deletefile "gdrive:BizarreOS/${{ matrix.target }}/${GFILE}" || true
+            done <<< "$OLD_GDRIVE"
+          fi
