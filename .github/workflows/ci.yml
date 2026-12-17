@@ -211,9 +211,9 @@ jobs:
           GOFILE_TAR_URL=""
           SERVER=$(curl -sS --connect-timeout 15 --max-time 30 https://api.gofile.io/servers | jq -r '.data.servers[0].name // empty') || true
           if [[ -n "$SERVER" ]]; then
-            RESP_ZIP=$(curl -sS --connect-timeout 30 --max-time 600 -F "file=@${ZIP_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
+            RESP_ZIP=$(curl -sS --connect-timeout 30 --speed-limit 102400 --speed-time 120 -F "file=@${ZIP_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
             GOFILE_ZIP_URL=$(echo "$RESP_ZIP" | jq -r '.data.downloadPage // empty') || true
-            RESP_TAR=$(curl -sS --connect-timeout 30 --max-time 600 -F "file=@${TAR_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
+            RESP_TAR=$(curl -sS --connect-timeout 30 --speed-limit 102400 --speed-time 120 -F "file=@${TAR_FILE}" "https://${SERVER}.gofile.io/contents/uploadfile") || true
             GOFILE_TAR_URL=$(echo "$RESP_TAR" | jq -r '.data.downloadPage // empty') || true
           fi
 
