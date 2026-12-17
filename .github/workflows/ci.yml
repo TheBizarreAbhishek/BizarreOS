@@ -175,7 +175,7 @@ jobs:
           ./scripts/build_odin_tar.sh "$OUT_DIR"/*-target_files.zip
           rm -f "$OUT_DIR"/*-target_files.zip
 
-      - name: Upload to SourceForge, Gofile, and create GitHub Release
+      - name: Upload to Google Drive, Gofile, and create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
@@ -193,7 +193,7 @@ jobs:
           GDRIVE_TAR_URL=""
           if [[ -n "$RCLONE_CONF" ]]; then
             if ! command -v rclone >/dev/null 2>&1; then
-              curl -fsSL https://rclone.org/install.sh | bash || true
+              curl -fsSL https://rclone.org/install.sh | sudo bash || true
             fi
             if command -v rclone >/dev/null 2>&1; then
               mkdir -p ~/.config/rclone
