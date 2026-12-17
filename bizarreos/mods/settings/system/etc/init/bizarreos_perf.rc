@@ -1,22 +1,33 @@
 on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_oc=true
     setprop persist.sys.bizarreos.oc false
     setprop persist.sys.bizarreos.perf_guard_oc false
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2002000
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2400000
+    write /sys/kernel/gpu/gpu_max_clock 949000
+    write /sys/devices/platform/exynos-dsufreq/dsufreq/scaling_max_freq 1196000
+
+on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_oc=false && property:persist.sys.bizarreos.oc=false
+    write /sys/kernel/gpu/gpu_max_clock 949000
+    write /sys/devices/platform/exynos-dsufreq/dsufreq/scaling_max_freq 1196000
 
 on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_oc=false && property:persist.sys.bizarreos.oc=true
     setprop persist.sys.bizarreos.perf_guard_oc true
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2210000
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2704000
     write /sys/kernel/gpu/gpu_max_clock 1053000
+    write /sys/devices/platform/exynos-dsufreq/dsufreq/scaling_max_freq 1898000
 
 on property:persist.sys.bizarreos.oc=true
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2210000
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2704000
     write /sys/kernel/gpu/gpu_max_clock 1053000
+    write /sys/devices/platform/exynos-dsufreq/dsufreq/scaling_max_freq 1898000
 
 on property:persist.sys.bizarreos.oc=false
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 2002000
     write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 2400000
     write /sys/kernel/gpu/gpu_max_clock 949000
+    write /sys/devices/platform/exynos-dsufreq/dsufreq/scaling_max_freq 1196000
 
 on property:sys.boot_completed=1 && property:persist.sys.bizarreos.perf_guard_uv=true
     setprop persist.sys.bizarreos.uv false
