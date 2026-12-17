@@ -178,9 +178,6 @@ jobs:
       - name: Upload to SourceForge, Gofile, and create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          SF_USER: ${{ secrets.SF_USER }}
-          SF_PROJECT: ${{ secrets.SF_PROJECT }}
-          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
         run: |
           ZIP_FILE=$(ls "$OUT_DIR"/BizarreOS_*-sign.zip | head -n 1)
@@ -191,23 +188,6 @@ jobs:
           TAR_SIZE=$(du -h "$TAR_FILE" | cut -f1)
           ZIP_SHA256=$(sha256sum "$ZIP_FILE" | awk '{print $1}')
           TAR_SHA256=$(sha256sum "$TAR_FILE" | awk '{print $1}')
-
-          SF_ZIP_URL=""
-          SF_TAR_URL=""
-          if [[ -n "$SF_USER" && -n "$SF_PROJECT" && -n "$SF_SSH_KEY" ]]; then
-            mkdir -p ~/.ssh
-            printf '%s\n' "$SF_SSH_KEY" > ~/.ssh/sf_key
-            chmod 600 ~/.ssh/sf_key
-            for attempt in 1 2 3; do
-              printf 'mkdir %s\n' "${{ matrix.target }}" | sftp -b - -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes "${SF_USER},${SF_PROJECT}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}" || true
-              if rsync -avP -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o BatchMode=yes" "$ZIP_FILE" "$TAR_FILE" "${SF_USER},${SF_PROJECT}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${{ matrix.target }}/"; then
-                SF_ZIP_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${ZIP_NAME}/download"
-                SF_TAR_URL="https://sourceforge.net/projects/${SF_PROJECT}/files/${{ matrix.target }}/${TAR_NAME}/download"
-                break
-              fi
-              sleep 5
-            done
-          fi
 
           GDRIVE_ZIP_URL=""
           GDRIVE_TAR_URL=""
@@ -237,8 +217,8 @@ jobs:
             GOFILE_TAR_URL=$(echo "$RESP_TAR" | jq -r '.data.downloadPage // empty') || true
           fi
 
-          if [[ -z "$SF_ZIP_URL" && -z "$GDRIVE_ZIP_URL" && -z "$GOFILE_ZIP_URL" ]]; then
-            echo "SourceForge, Google Drive, and Gofile uploads all failed"
+          if [[ -z "$GDRIVE_ZIP_URL" && -z "$GOFILE_ZIP_URL" ]]; then
+            echo "Both Google Drive and Gofile uploads failed"
             exit 1
           fi
 
@@ -247,24 +227,20 @@ jobs:
             echo "### TWRP / OrangeFox Zip"
             echo "- **File:** \`${ZIP_NAME}\` (${ZIP_SIZE})"
             echo "- **SHA256:** \`${ZIP_SHA256}\`"
-            [[ -n "$SF_ZIP_URL" ]] && echo "- **SourceForge:** ${SF_ZIP_URL}"
             [[ -n "$GDRIVE_ZIP_URL" ]] && echo "- **Google Drive:** ${GDRIVE_ZIP_URL}"
             [[ -n "$GOFILE_ZIP_URL" ]] && echo "- **Gofile:** ${GOFILE_ZIP_URL}"
             echo "### Odin AP Tar"
             echo "- **File:** \`${TAR_NAME}\` (${TAR_SIZE})"
             echo "- **SHA256:** \`${TAR_SHA256}\`"
-            [[ -n "$SF_TAR_URL" ]] && echo "- **SourceForge:** ${SF_TAR_URL}"
             [[ -n "$GDRIVE_TAR_URL" ]] && echo "- **Google Drive:** ${GDRIVE_TAR_URL}"
             [[ -n "$GOFILE_TAR_URL" ]] && echo "- **Gofile:** ${GOFILE_TAR_URL}"
           } >> "$GITHUB_STEP_SUMMARY"
 
           TAG="v1.0.0-${GITHUB_SHA::8}-${{ matrix.target }}"
           NOTES=$(printf "BizarreOS 1.0.0 (%s)\n\n### Recovery Zip (TWRP / OrangeFox)\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n" "${{ matrix.target }}" "$ZIP_NAME" "$ZIP_SIZE" "$ZIP_SHA256")
-          [[ -n "$SF_ZIP_URL" ]] && NOTES+=$(printf -- "- **Download (SourceForge):** %s\n" "$SF_ZIP_URL")
           [[ -n "$GDRIVE_ZIP_URL" ]] && NOTES+=$(printf -- "- **Download (Google Drive):** %s\n" "$GDRIVE_ZIP_URL")
           [[ -n "$GOFILE_ZIP_URL" ]] && NOTES+=$(printf -- "- **Mirror (Gofile):** %s\n" "$GOFILE_ZIP_URL")
           NOTES+=$(printf "\n### Odin AP Package\n- **File:** \`%s\` (%s)\n- **SHA256:** \`%s\`\n" "$TAR_NAME" "$TAR_SIZE" "$TAR_SHA256")
-          [[ -n "$SF_TAR_URL" ]] && NOTES+=$(printf -- "- **Download (SourceForge):** %s\n" "$SF_TAR_URL")
           [[ -n "$GDRIVE_TAR_URL" ]] && NOTES+=$(printf -- "- **Download (Google Drive):** %s\n" "$GDRIVE_TAR_URL")
           [[ -n "$GOFILE_TAR_URL" ]] && NOTES+=$(printf -- "- **Mirror (Gofile):** %s\n" "$GOFILE_TAR_URL")
           PAYLOAD=$(jq -n \
